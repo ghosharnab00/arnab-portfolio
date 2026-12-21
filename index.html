@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arnab Ghosh | Senior PMM and GTM Generalist, AI-Native B2B SaaS</title>
+<meta name="description" content="Arnab Ghosh, Senior PMM and GTM Generalist. One of the first three marketers at Zenskar, the AI-native revenue automation platform. Case studies, events, webinars and AI workflows.">
+<meta property="og:title" content="Arnab Ghosh | Senior PMM and GTM Generalist">
+<meta property="og:description" content="I turn messaging into pipeline and revenue. Projects, receipts and the work behind them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/photos/arnab-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d4afe'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: loud sticker hero, ribbon, animated road timeline (vertical on phones), eight project cards that open a visual-first story card (a bottom sheet on phones), flow cards for AI, a brick wall of praise, one closing collage. */
+  --ink: #14122b;
+  --paper: #f6f5fb;
+  --card: #ffffff;
+  --accent: #3d4afe;
+  --accent-soft: #e6e8ff;
+  --sun: #ffc93c;
+  --mint: #8fe3bf;
+  --lilac: #d9d3ff;
+  --muted: #5d5b78;
+  --line: #e0ddef;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+html.lock { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+a { color: inherit; }
+button { font-family: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; line-height: 1.05; text-wrap: balance; letter-spacing: -0.015em; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.num { font-variant-numeric: tabular-nums; }
+section { scroll-margin-top: 110px; }
+
+/* mock chrome */
+.mockbar { position: sticky; top: 0; z-index: 60; background: var(--ink); color: #fff; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 9px 16px; font-size: 14px; }
+.mockbar button { font-weight: 700; cursor: pointer; background: var(--sun); color: var(--ink); border: 0; border-radius: 999px; padding: 5px 14px; font-size: 14px; white-space: nowrap; }
+.note { border: 1.5px dashed #d9a800; background: #fff8e1; color: #5a4306; font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 10px; margin-bottom: 16px; }
+body.hide-notes .note { display: none; }
+
+/* nav */
+.nav { background: rgba(246,245,251,.94); backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink); position: sticky; top: 42px; z-index: 50; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 21px; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+.logo i { font-style: normal; background: var(--accent); color: #fff; border: 2px solid var(--ink); border-radius: 12px 12px 12px 2px; padding: 1px 8px; font-size: 15px; box-shadow: 2px 2px 0 var(--ink); }
+.nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-size: 14px; font-weight: 700; }
+.nav ul a { text-decoration: none; color: var(--muted); }
+.nav ul a:hover { color: var(--accent); }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 11px 22px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.solid { background: var(--ink); color: #fff; }
+.btn.accent { background: var(--accent); color: #fff; }
+.btn.sun { background: var(--sun); }
+.btn.small { padding: 7px 16px; font-size: 14px; }
+
+/* reveal */
+.armed { opacity: 0; transform: translateY(26px); }
+.armed.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1); }
+
+/* hero */
+.hero { padding: 34px 0 30px; position: relative; }
+.hero .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+.stickers { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.sticker { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--ink); animation: bob 4.5s ease-in-out infinite; }
+.sticker.s1 { background: var(--sun); transform: rotate(-2deg); }
+.sticker.s2 { background: var(--mint); transform: rotate(1.5deg); animation-delay: -2s; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+.hero h1 { font-size: clamp(40px, 6.2vw, 84px); font-weight: 800; line-height: .98; text-wrap: wrap; }
+.hero h1 .hi { display: block; font-size: .5em; color: var(--accent); margin-bottom: 10px; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+.hero h1 .ln > span { display: inline-block; animation: rise .8s cubic-bezier(.2,.9,.3,1) both; }
+.hero h1 .ln:nth-of-type(2) > span { animation-delay: .12s; } .hero h1 .ln:nth-of-type(3) > span { animation-delay: .24s; }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+.hero mark { background: linear-gradient(transparent 62%, var(--sun) 62%) no-repeat left / 0% 100%; color: inherit; padding: 0 4px; animation: draw .7s .9s ease forwards; }
+.hero mark.mk2 { animation-delay: 1.15s; }
+@keyframes draw { to { background-size: 100% 100%; } }
+.role { margin-top: 18px; font-family: var(--font-display); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); }
+.lede { margin-top: 8px; color: var(--muted); font-size: 17px; max-width: 52ch; }
+.heroact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; align-items: center; }
+.total { display: inline-flex; align-items: center; gap: 12px; background: var(--sun); border: 2.5px solid var(--ink); border-radius: 18px; padding: 8px 18px 8px 14px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg); cursor: help; transition: transform .15s; font-family: inherit; color: inherit; }
+.total:hover { transform: rotate(0) scale(1.03); }
+.total b { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; }
+.total span { font-size: 13px; font-weight: 700; line-height: 1.2; text-align: left; }
+.photo-wrap { position: relative; padding: 14px 22px 22px 14px; }
+.photo { position: relative; aspect-ratio: 4 / 5; border-radius: 40px 40px 40px 8px; border: 3px solid var(--ink); overflow: hidden; box-shadow: 10px 10px 0 var(--ink); background: var(--lilac); transform: rotate(1.5deg); transition: transform .3s; }
+.photo:hover { transform: rotate(-1deg) scale(1.01); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.float { position: absolute; font-size: 14px; font-weight: 800; padding: 7px 13px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: 3px 3px 0 var(--ink); animation: bob 5s ease-in-out infinite; }
+.float.f1 { top: 0; left: -6px; background: var(--mint); transform: rotate(-5deg); }
+.float.f2 { bottom: 34px; right: -4px; background: var(--lilac); transform: rotate(4deg); animation-delay: -2.4s; }
+#cd { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 45; opacity: 0; transition: opacity .3s; }
+#cd.on { opacity: 1; }
+.rot { transform-origin: center; animation: spin .35s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ribbon */
+.ribbon { background: var(--sun); border-block: 2.5px solid var(--ink); transform: rotate(-1deg); margin: 16px -20px 0; overflow: hidden; }
+.ribbon .track { display: flex; width: max-content; animation: slide 36s linear infinite; padding: 11px 0; }
+.ribbon span { font-family: var(--font-display); font-weight: 800; font-size: 22px; white-space: nowrap; padding: 0 22px; text-transform: uppercase; letter-spacing: .01em; }
+.ribbon i { font-style: normal; color: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* sections */
+.sec { padding: 64px 0 8px; }
+.sec-head { margin-bottom: 22px; }
+.sec-head h2 { font-size: clamp(30px, 4.6vw, 54px); font-weight: 800; display: inline-block; background: linear-gradient(transparent 70%, var(--lilac) 70%); }
+.sec-head p { color: var(--muted); margin-top: 6px; }
+
+/* road timeline */
+.run { position: relative; height: 450px; margin-top: 6px; }
+.road { position: absolute; left: 0; right: 0; top: 218px; height: 14px; border: 2.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+.fill { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--sun) 0 22px, #ffe08a 22px 44px); transform-origin: left; }
+.drone { position: absolute; top: 225px; left: 100%; width: 54px; height: 54px; transform: translate(-50%, -50%); z-index: 5; filter: drop-shadow(0 6px 4px rgba(20,18,43,.25)); }
+.drone svg { width: 100%; height: 100%; animation: hover 1.6s ease-in-out infinite; }
+@keyframes hover { 0%, 100% { translate: 0 -5px; } 50% { translate: 0 3px; } }
+.n { position: absolute; top: 0; bottom: 0; width: 0; left: calc(9.4% + var(--i) * 10.15%); }
+.dot { position: absolute; top: 225px; left: 0; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ink); background: var(--c); transform: translate(-50%, -50%); z-index: 3; }
+.stem { position: absolute; left: -1.5px; width: 3px; background: var(--ink); }
+.n.up .stem { top: 176px; height: 49px; } .n.dn .stem { top: 225px; height: 50px; }
+.tcard { position: absolute; left: -104px; width: 208px; background: var(--c); border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px 12px 12px; box-shadow: 4px 4px 0 var(--ink); text-align: left; color: inherit; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.n.up .tcard { bottom: 274px; } .n.dn .tcard { top: 275px; }
+.tcard:hover, .tcard:focus-visible { transform: translateY(-4px) rotate(-1.2deg); box-shadow: 7px 7px 0 var(--ink); }
+.tcard .d { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 999px; }
+.tcard h3 { font-size: 18px; margin: 7px 0 3px; font-weight: 800; line-height: 1.08; }
+.tcard p { font-size: 13px; line-height: 1.3; }
+.c1 { --c: var(--sun); } .c2 { --c: var(--mint); } .c3 { --c: var(--lilac); }
+.run.armed .tcard, .run.armed .dot, .run.armed .stem, .run.armed .drone { opacity: 0; }
+.run.armed .fill { transform: scaleX(0); }
+.run.armed { opacity: 1; transform: none; }
+.run.play .fill { animation: grow 5.6s linear both; }
+.run.play .drone { animation: fly 5.6s linear both; }
+.run.play .tcard { animation: popIn .6s cubic-bezier(.2,.9,.3,1.25) both; animation-delay: calc(var(--i) * .568s + .55s); }
+.run.play .dot { animation: popDot .35s ease both; animation-delay: calc(var(--i) * .568s + .5s); }
+.run.play .stem { animation: fadeIn .35s ease both; animation-delay: calc(var(--i) * .568s + .5s); }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fly { from { left: 0; } to { left: 100%; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes popDot { from { opacity: 0; transform: translate(-50%, -50%) scale(0); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.payoff { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--ink); color: #fff; border-radius: 22px; padding: 18px 26px; margin-top: 8px; box-shadow: 6px 6px 0 var(--accent); }
+.payoff b { font-family: var(--font-display); font-size: clamp(36px, 5vw, 56px); color: var(--sun); line-height: 1; }
+.payoff span { font-size: 15px; max-width: 46ch; color: #d8d5f2; }
+.payoff .btn { box-shadow: 3px 3px 0 var(--sun); }
+
+/* projects */
+.work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.proj { position: relative; display: flex; flex-direction: column; background: var(--card); border: 2.5px solid var(--ink); border-radius: 20px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; color: inherit; box-shadow: 5px 5px 0 var(--ink); transition: transform .18s, box-shadow .18s; }
+.proj:nth-child(odd) { transform: rotate(-.6deg); } .proj:nth-child(even) { transform: rotate(.6deg); }
+.proj:hover, .proj:focus-visible { transform: translateY(-5px) rotate(0); box-shadow: 8px 10px 0 var(--ink); }
+.proj .im { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); border-bottom: 2.5px solid var(--ink); }
+.proj .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.proj:hover .im img { transform: scale(1.07); }
+.proj .ix { position: absolute; left: 10px; top: 10px; background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 800; padding: 1px 9px; }
+.proj .plus { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; transition: transform .25s, background .25s; }
+.proj:hover .plus { transform: rotate(90deg); background: var(--sun); }
+.proj .tx { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.proj .k { font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+.proj h3 { font-size: 21px; font-weight: 800; line-height: 1.05; }
+.proj .st { margin-top: auto; display: flex; align-items: baseline; gap: 8px; border-top: 2px dashed var(--line); padding-top: 10px; flex-wrap: wrap; }
+.proj .st b { font-family: var(--font-display); font-size: 32px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.proj .st span { font-size: 13px; color: var(--muted); line-height: 1.2; }
+.proj .st2 { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; font-weight: 700; line-height: 1.25; background: var(--mint); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; margin-top: -2px; }
+.proj .st2 em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 7px; white-space: nowrap; margin-top: 1px; }
+.proj .st2.todo { background: #fff; border-style: dashed; color: var(--muted); }
+.proj .st2.todo em { background: var(--muted); }
+
+/* AI flows */
+
+/* click affordance: hover shows the cue, only a click opens */
+.proj .cta { position: absolute; left: 50%; bottom: 12px; z-index: 3; transform: translate(-50%, 14px); opacity: 0; background: var(--sun); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; white-space: nowrap; box-shadow: 3px 3px 0 var(--ink); transition: transform .25s cubic-bezier(.2,.9,.3,1.3), opacity .2s; pointer-events: none; }
+.proj .im::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,18,43,.72), rgba(20,18,43,0) 62%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.proj::after { content: ""; position: absolute; top: 0; bottom: 0; width: 46%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-14deg); pointer-events: none; z-index: 4; }
+.proj .st b { background: linear-gradient(transparent 62%, rgba(255,201,60,.65) 62%); padding: 0 3px; margin-left: -3px; transition: background-size .3s; }
+.proj:hover, .proj:focus-visible { border-color: var(--accent); }
+.proj:focus-visible, .flow:focus-visible, .tcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.flow { position: relative; }
+.flow .fc { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 800; color: var(--accent); }
+.flow .fc i { font-style: normal; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-size: 14px; line-height: 1; transition: transform .25s, background .25s; }
+.flow:hover { border-color: var(--accent); }
+.flow:hover .fc i, .flow:focus-visible .fc i { transform: rotate(90deg); background: var(--sun); }
+.flow:hover .cl { animation: pulse .9s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@media (hover: hover) {
+  .proj:hover .cta, .proj:focus-visible .cta { transform: translate(-50%, 0); opacity: 1; }
+  .proj:hover .im::after, .proj:focus-visible .im::after { opacity: 1; }
+  .proj:hover::after { left: 130%; transition: left .7s ease; }
+  .proj:hover .plus { opacity: 0; }
+}
+@media (hover: none) { .proj .cta { display: none; } }
+.eps .ph { display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), #1c1a6e); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 13px; text-align: center; padding: 6px; border-right: 2.5px solid var(--ink); }
+.eps .lt { font-weight: 800; font-size: 13.5px; line-height: 1.2; }
+.eps .sub { font-size: 12px; color: var(--muted); font-weight: 600; margin: 8px 0 -2px; grid-column: 1 / -1; letter-spacing: .06em; text-transform: uppercase; }
+.aigrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.grp { border: 2.5px solid var(--ink); border-radius: 24px; padding: 16px; box-shadow: 6px 6px 0 var(--ink); }
+.grp.g1 { background: var(--accent-soft); } .grp.g2 { background: #fff1c2; }
+.grp > h3 { font-size: 15px; font-family: var(--font-body); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.grp > h3::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.flows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.flow { background: var(--card); border: 2.5px solid var(--ink); border-radius: 16px; padding: 12px 14px 14px; text-align: left; cursor: pointer; color: inherit; transition: transform .15s, box-shadow .15s; }
+.flow:hover, .flow:focus-visible { transform: translateY(-4px); box-shadow: 5px 6px 0 var(--ink); }
+.flow h4 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+.fr { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.fr .col { display: flex; flex-direction: column; gap: 5px; }
+.fr .col.out { align-items: flex-end; }
+.cp { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); width: fit-content; max-width: 100%; line-height: 1.25; }
+.cp.o { background: var(--mint); }
+.mid { display: flex; align-items: center; gap: 4px; }
+.arr { width: 22px; height: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); background-size: 18px 4px; animation: dash .8s linear infinite; }
+@keyframes dash { to { background-position: 18px 0; } }
+.cl { background: var(--accent); color: #fff; border: 2px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; padding: 4px 10px; display: inline-flex; gap: 5px; align-items: center; }
+.cl em { font-style: normal; display: inline-block; animation: twinkle 1.8s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.35) rotate(25deg); } }
+
+/* receipts as bricks */
+.praise { background: var(--ink); color: #fff; padding: 46px 0 40px; margin-top: 70px; }
+.praise .sec-head h2 { color: #fff; background: linear-gradient(transparent 70%, var(--accent) 70%); }
+.praise .sec-head p { color: #c9c6e6; }
+.bricks { column-count: 4; column-gap: 16px; }
+.brick { break-inside: avoid; margin: 0 0 16px; display: block; width: 100%; padding: 0; text-align: left; color: inherit; background: #1d1b3d; border: 2.5px solid #4b4690; border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: transform .2s, border-color .2s; }
+.brick:hover, .brick:focus-visible { transform: translateY(-4px) rotate(-.6deg); border-color: var(--sun); }
+.brick img { width: 100%; height: auto; display: block; }
+.brick span { display: block; padding: 7px 10px 9px; font-size: 12px; color: #c9c6e6; line-height: 1.3; }
+.praise .note { background: #2b2610; color: #f5dd9a; border-color: #8a6d00; }
+dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; }
+dialog::backdrop { background: rgba(10,8,30,.82); }
+dialog img { max-height: 88vh; width: auto; max-width: 94vw; border-radius: 12px; }
+
+/* closing */
+.close { padding: 64px 0 56px; }
+.close .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.polas { position: relative; height: 500px; }
+.pola { position: absolute; background: #fff; border: 2.5px solid var(--ink); padding: 8px 8px 30px; box-shadow: 5px 5px 0 var(--ink); transition: transform .3s; width: 205px; }
+.pola img { width: 100%; height: 215px; object-fit: cover; }
+.pola span { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; }
+.pola.p1 { left: 0; top: 18px; transform: rotate(-5deg); } .pola.p2 { left: 215px; top: 0; transform: rotate(4deg); z-index: 2; }
+.pola.p3 { left: 18px; top: 262px; transform: rotate(3deg); z-index: 2; } .pola.p4 { left: 232px; top: 256px; transform: rotate(-4deg); z-index: 3; }
+.pola:hover { transform: rotate(0) scale(1.07); z-index: 6; }
+.pola.p4 img { object-position: 50% 36%; }
+.close h2 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 800; margin-bottom: 14px; }
+.off { display: grid; gap: 12px; }
+.offc { border: 2.5px solid var(--ink); background: var(--card); border-radius: 16px; padding: 12px 16px; box-shadow: 4px 4px 0 var(--ink); }
+.offc b { font-family: var(--font-display); font-size: 20px; display: block; }
+.offc span { font-size: 14.5px; color: var(--muted); display: block; margin-top: 2px; }
+.offc .fr { margin-top: 10px; }
+.before { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+.before b { font-family: var(--font-display); font-size: 16px; }
+.before .cp { font-weight: 500; background: #fff; }
+footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
+
+/* small tooltip */
+#pop { position: fixed; z-index: 100; background: var(--card); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); overflow: auto; width: 270px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); visibility: hidden; left: 0; top: 0; }
+#pop[hidden] { display: none; }
+#pop.wide { width: 360px; }
+.tipb { padding: 11px 13px; }
+.tipb b { font-family: var(--font-display); font-size: 16px; display: block; }
+.tipb span { font-size: 13px; color: var(--muted); display: block; margin-top: 3px; line-height: 1.38; }
+.tipb em { font-size: 12px; color: var(--accent); font-style: normal; font-weight: 800; display: block; margin-top: 6px; }
+.tipb i { display: block; margin-top: 8px; font-style: normal; font-size: 12px; border: 1.5px dashed #b9b5d4; border-radius: 8px; padding: 4px 8px; color: var(--muted); }
+.tipb ul { margin: 6px 0 0; padding-left: 16px; font-size: 13px; color: var(--ink); display: grid; gap: 3px; }
+
+/* big story card: visual first */
+#mback { position: fixed; inset: 0; background: rgba(20,18,43,.42); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 90; }
+#mback.on { opacity: 1; pointer-events: auto; }
+#modal { position: fixed; z-index: 100; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1000px, 94vw); max-height: 92vh; overflow: auto; overscroll-behavior: contain; background: var(--card); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 12px 12px 0 var(--ink); }
+#modal[hidden] { display: none; }
+#modal.narrow { width: min(640px, 94vw); }
+.mx { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--sun); color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; z-index: 5; }
+.mhero { position: relative; height: 280px; background: var(--ink); overflow: hidden; }
+.mhero .bg { position: absolute; left: -24px; top: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(24px) brightness(.55) saturate(1.2); }
+.mhero .fg { position: relative; z-index: 1; display: block; margin: 0 auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.mgrad { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(transparent, rgba(20,18,43,.9)); z-index: 2; pointer-events: none; }
+.mtitle { position: absolute; left: 26px; right: 64px; bottom: 18px; z-index: 3; color: #fff; }
+.mtitle .chip { display: inline-block; background: var(--sun); color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.mtitle h3 { font-size: clamp(26px, 4vw, 42px); font-weight: 800; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+.mthumbs { display: flex; gap: 6px; padding: 7px 12px; background: var(--ink); overflow-x: auto; scrollbar-width: none; }
+.mthumbs::-webkit-scrollbar { display: none; }
+.mthumbs button { flex: none; height: 46px; aspect-ratio: 16 / 10; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; opacity: .7; transition: opacity .15s, border-color .15s; }
+.mthumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.mthumbs button.on, .mthumbs button:hover { opacity: 1; border-color: var(--sun); }
+.mbody { padding: 20px 26px 8px; }
+.mbody .pw { font-size: 16.5px; color: var(--muted); max-width: 72ch; }
+.imp3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 20px; }
+.imp3 div { background: var(--accent-soft); border: 2.5px solid var(--ink); border-radius: 16px; padding: 11px 15px; }
+.imp3 b { font-family: var(--font-display); font-size: 32px; color: var(--accent); line-height: 1.05; display: block; font-weight: 800; }
+.imp3 span { font-size: 13px; color: var(--muted); line-height: 1.3; display: block; margin-top: 2px; }
+.m2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; padding-bottom: 20px; }
+.m2 h4 { font-family: var(--font-body); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.m2 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14.5px; }
+.m2 li { padding-left: 24px; position: relative; }
+.m2 li::before { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); border: 2px solid var(--ink); }
+.honest { font-size: 13px; background: #fff8e1; border: 2px solid var(--sun); border-radius: 12px; padding: 9px 12px; color: #5a4306; }
+.plinks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.plinks a, .plinks span { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--ink); text-decoration: none; background: var(--card); }
+.plinks a:hover { background: var(--sun); }
+.plinks span { border-style: dashed; border-color: #b9b5d4; color: var(--muted); font-weight: 500; }
+.pq { margin-top: 14px; font-size: 14px; font-style: italic; border-left: 4px solid var(--sun); padding-left: 11px; }
+.pq small { display: block; font-style: normal; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.mbot { border-top: 3px solid var(--ink); background: #efedfa; padding: 18px 26px 24px; display: grid; gap: 22px; }
+.mbot.two { grid-template-columns: 1.1fr 1fr; align-items: start; }
+.mbot h4 { font-family: var(--font-body); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.vid { cursor: pointer; padding: 0; width: 100%; position: relative; display: block; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--ink); box-shadow: 5px 5px 0 var(--ink); text-decoration: none; }
+.vid img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.vid:hover img { transform: scale(1.05); }
+.vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid .pb { position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); }
+.vid .pb::after { content: ""; position: absolute; left: 26px; top: 19px; border-left: 20px solid var(--ink); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.vcap { font-size: 12.5px; color: var(--muted); margin-top: 9px; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.posts button { text-align: left; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; overflow: hidden; padding: 0; cursor: zoom-in; color: inherit; transition: transform .15s, box-shadow .15s; }
+.posts button:hover { transform: translateY(-3px); box-shadow: 4px 5px 0 var(--ink); }
+.posts button img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; object-position: top; border-bottom: 2px solid var(--ink); }
+.posts button span { display: block; padding: 6px 9px 8px; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.posts .todo { aspect-ratio: auto; min-height: 120px; border: 2px dashed #b9b5d4; border-radius: 14px; display: grid; place-items: center; text-align: center; font-size: 12.5px; color: var(--muted); padding: 10px; background: repeating-linear-gradient(135deg, #f8f7fd 0 12px, #efedfa 12px 24px); }
+.eps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.eps li { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 128px 1fr; }
+.eps img { width: 100%; height: 100%; object-fit: cover; border-right: 2.5px solid var(--ink); aspect-ratio: 16 / 9; }
+.eps .t { padding: 8px 10px; display: grid; gap: 3px; align-content: center; min-width: 0; }
+.eps a { font-weight: 800; font-size: 13.5px; line-height: 1.2; text-decoration: none; }
+.eps a:hover { color: var(--accent); }
+.eps small { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.cpe { background: var(--mint); color: #0e4a34; font-weight: 800; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; font-size: 11px; }
+.epsh { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+.mnote { padding: 24px 26px 26px; }
+.mnote .pk { font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+.mnote h3 { font-size: 34px; margin: 4px 0 8px; font-weight: 800; padding-right: 40px; }
+.mnote .pw { color: var(--muted); font-size: 15.5px; }
+.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.stack span { font-size: 12.5px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--ink); padding: 3px 10px; border-radius: 999px; }
+.proof { margin-top: 14px; font-size: 14px; background: var(--accent-soft); border: 2px solid var(--ink); border-radius: 10px; padding: 9px 12px; }
+.proof.todo { background: transparent; border: 2px dashed #b9b5d4; color: var(--muted); }
+
+/* tablet */
+@media (max-width: 1000px) {
+  .work { grid-template-columns: 1fr 1fr; }
+  .bricks { column-count: 3; }
+  .eps { grid-template-columns: 1fr; }
+  .mbot.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .hero .grid, .close .grid { grid-template-columns: 1fr; gap: 32px; }
+  .photo-wrap { max-width: 340px; margin-inline: auto; }
+  .nav ul { display: none; }
+  .polas { max-width: 470px; margin-inline: auto; width: 100%; }
+  /* vertical timeline */
+  .run { height: auto; display: grid; gap: 14px; padding: 4px 0 4px 34px; }
+  .run::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 5px; border: 2.5px solid var(--ink); border-radius: 6px; background: repeating-linear-gradient(180deg, var(--sun) 0 22px, #ffe08a 22px 44px); }
+  .road, .drone, .stem { display: none; }
+  .n { position: relative; width: auto; left: auto; top: auto; bottom: auto; }
+  .dot { display: block; left: -21px; top: 22px; }
+  .tcard { position: static !important; width: 100%; }
+  .run.play .tcard { animation-delay: calc(var(--i) * .22s + .15s); }
+  .run.play .dot { animation-delay: calc(var(--i) * .22s + .1s); }
+}
+/* phones */
+@media (max-width: 700px) {
+  body { font-size: 15.5px; }
+  .mockbar { font-size: 12.5px; padding: 8px 12px; } .mockbar button { font-size: 12.5px; padding: 4px 10px; }
+  .nav { top: 38px; } .nav .wrap { height: 52px; }
+  .hero { padding-top: 22px; }
+  .lede { font-size: 16px; }
+  .total { padding: 6px 14px 6px 12px; } .total b { font-size: 34px; }
+  .heroact .btn { padding: 10px 16px; font-size: 14px; }
+  .ribbon span { font-size: 17px; padding: 0 16px; }
+  .sec { padding-top: 46px; }
+  .work { gap: 12px; }
+  .proj { border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+  .proj .tx { padding: 9px 10px 11px; gap: 6px; }
+  .proj .k { font-size: 10px; letter-spacing: .04em; }
+  .proj h3 { font-size: 16px; }
+  .proj .st { padding-top: 7px; gap: 5px; }
+  .proj .st b { font-size: 22px; } .proj .st span { font-size: 11px; }
+  .proj .st2 { font-size: 11px; padding: 5px 8px; gap: 5px; flex-wrap: wrap; } .proj .st2 em { font-size: 9px; }
+  .proj .ix { font-size: 10px; left: 6px; top: 6px; } .proj .plus { width: 22px; height: 22px; right: 6px; top: 6px; font-size: 13px; }
+  .flows { grid-template-columns: 1fr; }
+  .fr { grid-template-columns: 1fr; } .fr .col.out { align-items: flex-start; } .mid { justify-content: flex-start; }
+  .bricks { column-count: 2; column-gap: 10px; } .brick { margin-bottom: 10px; border-width: 2px; } .brick span { font-size: 11px; padding: 6px 8px 8px; }
+  .payoff { padding: 14px 16px; } .payoff .btn { width: 100%; text-align: center; }
+  .polas { height: 560px; }
+  .pola { width: 46%; } .pola img { height: 44vw; max-height: 220px; }
+  .pola.p1 { left: 0; top: 14px; } .pola.p2 { left: 50%; top: 0; } .pola.p3 { left: 3%; top: 290px; } .pola.p4 { left: 50%; top: 282px; }
+  /* bottom sheet */
+  #modal, #modal.narrow { left: 0; top: auto; bottom: 0; width: 100%; max-height: 94vh; max-height: 94dvh; border-radius: 22px 22px 0 0; border-width: 3px 0 0; box-shadow: none; transform: none; padding-bottom: env(safe-area-inset-bottom); }
+  .mhero { height: 210px; }
+  .mtitle { left: 16px; right: 56px; bottom: 12px; } .mtitle h3 { font-size: 26px; }
+  .mx { top: 10px; right: 10px; width: 40px; height: 40px; }
+  .mbody { padding: 16px 16px 4px; } .mbody .pw { font-size: 15px; }
+  .imp3 { gap: 8px; margin: 14px 0 16px; } .imp3 div { padding: 8px 9px; border-radius: 12px; border-width: 2px; } .imp3 b { font-size: 21px; } .imp3 span { font-size: 11px; }
+  .m2 { grid-template-columns: 1fr; gap: 18px; padding-bottom: 14px; }
+  .mbot { padding: 16px 16px 22px; }
+  .eps li { grid-template-columns: 104px 1fr; }
+  .mnote { padding: 20px 16px 24px; } .mnote h3 { font-size: 28px; }
+  .posts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 380px) { .imp3 b { font-size: 18px; } .hero h1 { font-size: 38px; } }
+@media (hover: none) { #cd { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero mark { background-size: 100% 100%; }
+  .armed { opacity: 1; transform: none; }
+  #cd { display: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dr" viewBox="0 0 60 60">
+    <g stroke="#14122b" stroke-width="3" stroke-linejoin="round">
+      <path d="M17 17 L26 26 M43 17 L34 26 M17 43 L26 34 M43 43 L34 34" fill="none"/>
+      <rect x="23" y="23" width="14" height="14" rx="4" fill="#3d4afe"/>
+      <circle cx="30" cy="30" r="3" fill="#ffc93c" stroke="none"/>
+    </g>
+    <g fill="#d9d3ff" stroke="#14122b" stroke-width="3">
+      <g class="rot" style="transform-origin:12px 12px"><ellipse cx="12" cy="12" rx="9" ry="3.2"/></g>
+      <g class="rot" style="transform-origin:48px 12px"><ellipse cx="48" cy="12" rx="9" ry="3.2"/></g>
+      <g class="rot" style="transform-origin:12px 48px"><ellipse cx="12" cy="48" rx="9" ry="3.2"/></g>
+      <g class="rot" style="transform-origin:48px 48px"><ellipse cx="48" cy="48" rx="9" ry="3.2"/></g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Image registry: every picture the story cards use, as real <img> tags, so each one resolves on the host. -->
+<div id="reg" hidden aria-hidden="true">
+  <img data-p="assets/webinars/trustgap.jpg" src="assets/webinars/trustgap.jpg" alt=""><img data-p="assets/webinars/forecast.jpg" src="assets/webinars/forecast.jpg" alt=""><img data-p="assets/webinars/adapting.jpg" src="assets/webinars/adapting.jpg" alt=""><img data-p="assets/webinars/growcfo.jpg" src="assets/webinars/growcfo.jpg" alt=""><img data-p="assets/webinars/cfocareer.jpg" src="assets/webinars/cfocareer.jpg" alt=""><img data-p="assets/webinars/cbiz.jpg" src="assets/webinars/cbiz.jpg" alt=""><img data-p="assets/webinars/fundamentals.jpg" src="assets/webinars/fundamentals.jpg" alt=""><img data-p="assets/webinars/revrec.jpg" src="assets/webinars/revrec.jpg" alt=""><img data-p="assets/webinars/controllers.jpg" src="assets/webinars/controllers.jpg" alt=""><img data-p="assets/webinars/arr.jpg" src="assets/webinars/arr.jpg" alt=""><img data-p="assets/webinars/ibbaka.jpg" src="assets/webinars/ibbaka.jpg" alt=""><img data-p="assets/webinars/nicolas.jpg" src="assets/webinars/nicolas.jpg" alt="">
+  <img data-p="assets/work/product-tour.jpg" src="assets/work/product-tour.jpg" alt=""><img data-p="assets/work/roi-calculator.jpg" src="assets/work/roi-calculator.jpg" alt=""><img data-p="assets/work/cfo25-video.jpg" src="assets/work/cfo25-video.jpg" alt=""><img data-p="assets/work/cfo-event-1.jpg" src="assets/work/cfo-event-1.jpg" alt=""><img data-p="assets/work/cfo-event-2.jpg" src="assets/work/cfo-event-2.jpg" alt=""><img data-p="assets/work/seriesa-video.jpg" src="assets/work/seriesa-video.jpg" alt="">
+  <img data-p="assets/work/fe26-room-stats.jpg" src="assets/work/fe26-room-stats.jpg" alt=""><img data-p="assets/work/fe26-site-hero.jpg" src="assets/work/fe26-site-hero.jpg" alt=""><img data-p="assets/work/fe26-recap-panel.jpg" src="assets/work/fe26-recap-panel.jpg" alt=""><img data-p="assets/work/case-thriva-cyflare.jpg" src="assets/work/case-thriva-cyflare.jpg" alt=""><img data-p="assets/work/case-cards-pontera-iink.jpg" src="assets/work/case-cards-pontera-iink.jpg" alt=""><img data-p="assets/work/case-indigov-video.jpg" src="assets/work/case-indigov-video.jpg" alt="">
+  <img data-p="assets/work/comp-chargebee.jpg" src="assets/work/comp-chargebee.jpg" alt=""><img data-p="assets/work/comp-zuora.jpg" src="assets/work/comp-zuora.jpg" alt=""><img data-p="assets/linkedin/li-seriesa-hero.jpg" src="assets/linkedin/li-seriesa-hero.jpg" alt=""><img data-p="assets/linkedin/li-team-post.jpg" src="assets/linkedin/li-team-post.jpg" alt=""><img data-p="assets/linkedin/li-founder-video.jpg" src="assets/linkedin/li-founder-video.jpg" alt=""><img data-p="assets/linkedin/li-fe26-invite.jpg" src="assets/linkedin/li-fe26-invite.jpg" alt="">
+</div>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>AG</i> Arnab Ghosh</a>
+    <ul>
+      <li><a href="#run">The run</a></li>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#ai">AI</a></li>
+      <li><a href="#praise">Receipts</a></li>
+      <li><a href="#about">Off the clock</a></li>
+    </ul>
+    <a class="btn solid small" href="#about">Say hi</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <div class="stickers"><span class="sticker s1">One of the first 3 marketers at Zenskar</span><span class="sticker s2">Kolkata, <span id="clock" class="num">now</span></span></div>
+          <h1><span class="hi">Hi, I'm Arnab.</span><span class="ln"><span>I turn messaging</span></span><span class="ln"><span>into <mark>pipeline</mark></span></span><span class="ln"><span>and <mark class="mk2">revenue</mark>.</span></span></h1>
+          <p class="role">Senior PMM and GTM Generalist, AI-Native B2B SaaS</p>
+          <p class="lede">One of the first three marketers at Zenskar, the AI-native revenue automation platform, where I built marketing from zero to one.</p>
+          <div class="heroact">
+            <button class="total" type="button" data-pop="t:total"><b class="num" id="total">$0.0M</b><span>closed-won and<br>active pipeline</span></button>
+            <a class="btn accent" href="#run">Watch the run</a>
+            <a class="btn" href="#work">See the projects</a>
+          </div>
+        </div>
+        <div class="photo-wrap">
+          <div class="photo"><img src="assets/photos/arnab-portrait.jpg" alt="Portrait of Arnab Ghosh, smiling, in glasses"></div>
+          <span class="float f1">Feb 2024 to now</span>
+          <span class="float f2">FPV pilot in training</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div class="track">
+    <span>Positioning <i>+</i></span><span>Messaging <i>+</i></span><span>Case studies <i>+</i></span><span>Webinars <i>+</i></span><span>Events <i>+</i></span><span>Competitive intel <i>+</i></span><span>AI workflows <i>+</i></span><span>Founder brand <i>+</i></span>
+    <span>Positioning <i>+</i></span><span>Messaging <i>+</i></span><span>Case studies <i>+</i></span><span>Webinars <i>+</i></span><span>Events <i>+</i></span><span>Competitive intel <i>+</i></span><span>AI workflows <i>+</i></span><span>Founder brand <i>+</i></span>
+  </div></div>
+
+  <section class="sec" id="run">
+    <div class="wrap">
+      <div class="sec-head"><h2>The Zenskar run</h2><p>Feb 2024 to now. Hover a card for a peek, click it for the full story.</p></div>
+      <div class="run" id="runbox">
+        <div class="road"><div class="fill"></div></div>
+        <div class="drone" aria-hidden="true"><svg><use href="#dr"/></svg></div>
+        <div class="n up c1" style="--i:0"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:join"><span class="d">Feb 2024</span><h3>Joined as a generalist</h3><p>One of the first three marketers.</p></button></div>
+        <div class="n dn c2" style="--i:1"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:reviews"><span class="d">Jun 2024</span><h3>G2 and Capterra live</h3><p>Reviews and ads, from zero.</p></button></div>
+        <div class="n up c3" style="--i:2"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:tour" data-story="tour"><span class="d">Dec 2024</span><h3>Clickable product tour</h3><p>$330K closed-won since.</p></button></div>
+        <div class="n dn c1" style="--i:3"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:senior"><span class="d">Feb 2025</span><h3>Senior PMM and Growth</h3><p>Promoted a year in.</p></button></div>
+        <div class="n up c2" style="--i:4"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:webinars" data-story="webinars"><span class="d">2025-26</span><h3>Webinar series</h3><p>9 webinars, 1,925 registrations.</p></button></div>
+        <div class="n dn c3" style="--i:5"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:roi" data-story="roi"><span class="d">Jul 2025</span><h3>ROI calculator</h3><p>The AEs' tool in live deals.</p></button></div>
+        <div class="n up c1" style="--i:6"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:cfo" data-story="cfo25"><span class="d">Nov 2025</span><h3>CFO Exchange</h3><p>First flagship, 238 registrants.</p></button></div>
+        <div class="n dn c2" style="--i:7"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:seriesa" data-story="seriesa"><span class="d">Apr 2026</span><h3>Series A launch</h3><p>$15M, Axios Pro exclusive.</p></button></div>
+        <div class="n up c3" style="--i:8"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:fe" data-story="fe26"><span class="d">Oct 2026</span><h3>Finance Exchange</h3><p>336 registrants, $260K pipeline.</p></button></div>
+      </div>
+      <div class="payoff"><div><b class="num" id="payoff">$0.0M</b></div><span>in closed-won and active pipeline across these programs. HubSpot, Dec 21, 2026.</span><button class="btn small sun" id="replay" type="button">Replay the run</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head"><h2>My significant projects</h2><p>Hover to see which ones open. Click one and it opens big, with the picture first.</p></div>
+      <div class="work">
+        <button class="proj" data-pop="s:webinars" aria-haspopup="dialog"><div class="im"><img src="assets/work/webinar-trust-gap.jpg" alt="Webinar card: The Trust Gap"><span class="ix">01</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Webinar series</span><h3>Webinars with CPE credit</h3><div class="st"><b class="num">1,925</b><span>registrations, 9 webinars since 2025</span></div><div class="st2"><em>Influence</em><span>$325K won, $325K open on deals with a registrant</span></div></div></button>
+        <button class="proj" data-pop="s:tour" aria-haspopup="dialog"><div class="im"><img src="assets/work/product-tour.jpg" alt="Zenskar interactive product tour page"><span class="ix">02</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Interactive demo</span><h3>Clickable product tour</h3><div class="st"><b class="num">$330K</b><span>closed-won deals</span></div><div class="st2"><em>Also</em><span>+ $344K open pipeline, 7 deals</span></div></div></button>
+        <button class="proj" data-pop="s:roi" aria-haspopup="dialog"><div class="im"><img src="assets/work/roi-calculator.jpg" alt="The Zenskar ROI calculator, user input tab"><span class="ix">03</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Sales enablement</span><h3>ROI calculator</h3><div class="st"><b class="num">2</b><span>calculators the AEs use</span></div><div class="st2"><em>Impact</em><span>Used by every AE in live deals. Rajat: "amazing work"</span></div></div></button>
+        <button class="proj" data-pop="s:cfo25" aria-haspopup="dialog"><div class="im"><img src="assets/work/cfo25-video.jpg" alt="CFO Exchange 2025 aftermovie title card"><span class="ix">04</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Flagship event</span><h3>CFO Exchange 2025</h3><div class="st"><b class="num">238</b><span>registrants</span></div><div class="st2"><em>Influence</em><span>$21K won, $50K open, 6 more live deals</span></div></div></button>
+        <button class="proj" data-pop="s:seriesa" aria-haspopup="dialog"><div class="im"><img src="assets/work/seriesa-video.jpg" alt="Series A launch video title card"><span class="ix">05</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Fundraise launch</span><h3>The $15M Series A</h3><div class="st"><b>Day one</b><span>Axios Pro exclusive</span></div><div class="st2"><em>Reach</em><span>Axios Pro exclusive, Business Wire, 1.1K video views</span></div></div></button>
+        <button class="proj" data-pop="s:fe26" aria-haspopup="dialog"><div class="im"><img src="assets/work/fe26-recap-panel.jpg" alt="A panel on stage at Finance Exchange 2026"><span class="ix">06</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Flagship event</span><h3>Finance Exchange 2026</h3><div class="st"><b class="num">336</b><span>registrants</span></div><div class="st2"><em>Pipeline</em><span>$260K open across 5 new deals</span></div></div></button>
+        <button class="proj" data-pop="s:cases" aria-haspopup="dialog"><div class="im"><img src="assets/work/case-indigov-video.jpg" alt="IndiGov customer video on the Zenskar case study page"><span class="ix">07</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Customer stories</span><h3>10+ customer stories</h3><div class="st"><b class="num">80%</b><span>faster close, IndiGov</span></div><div class="st2"><em>Impact</em><span>10+ stories live, with customer video on the page</span></div></div></button>
+        <button class="proj" data-pop="s:comp" aria-haspopup="dialog"><div class="im"><img src="assets/work/comp-chargebee.jpg" alt="Comparison page: Chargebee alternatives"><span class="ix">08</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Competitive intel</span><h3>Comparison pages</h3><div class="st"><b class="num">$95K</b><span>closed-won deals</span></div><div class="st2"><em>Also</em><span>+ $250K open pipeline, 4 deals</span></div></div></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ai">
+    <div class="wrap">
+      <div class="sec-head"><h2>AI workflows and founder brand</h2><p>What goes in, what comes out. Click a card for how it works.</p></div>
+      <div class="aigrid">
+        <div class="grp g1"><h3>AI workflows</h3><div class="flows">
+          <button class="flow" data-pop="a:cs"><h4>Case study engine</h4><div class="fr"><div class="col"><span class="cp">Avoma calls</span><span class="cp">HubSpot</span><span class="cp">Slack, email</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">Research brief</span><span class="cp o">Case study draft</span></div></div><span class="fc">See how it works <i>+</i></span></button>
+          <button class="flow" data-pop="a:partner"><h4>Partner announcement kit</h4><div class="fr"><div class="col"><span class="cp">Email, Slack</span><span class="cp">HubSpot</span><span class="cp">Call notes</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">Case study</span><span class="cp o">Blog</span><span class="cp o">LinkedIn post</span></div></div><span class="fc">See how it works <i>+</i></span></button>
+          <button class="flow" data-pop="a:screen"><h4>Event guest screening</h4><div class="fr"><div class="col"><span class="cp">Name or LinkedIn URL</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">ICP verdict</span></div></div><span class="fc">See how it works <i>+</i></span></button>
+          <button class="flow" data-pop="a:clips"><h4>Webinar clips</h4><div class="fr"><div class="col"><span class="cp">Webinar recording</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">Branded clips</span></div></div><span class="fc">See how it works <i>+</i></span></button>
+        </div></div>
+        <div class="grp g2"><h3>Founder brand</h3><div class="flows">
+          <button class="flow" data-pop="a:founder"><h4>Founder content engine</h4><div class="fr"><div class="col"><span class="cp">Demo and deal calls</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">90-day calendar</span><span class="cp o">Founder posts</span></div></div><span class="fc">See how it works <i>+</i></span></button>
+          <button class="flow" data-pop="a:dms"><h4>Founder-led outreach</h4><div class="fr"><div class="col"><span class="cp">Founders' accounts</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">1,000+ DMs</span><span class="cp o">Speaker posts</span></div></div><span class="fc">See how it works <i>+</i></span></button>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="praise" id="praise">
+    <div class="wrap">
+      <div class="sec-head"><h2>Receipts - what my team says</h2><p>Real Slack messages. Click any brick to read it full size.</p></div>
+      <div class="bricks">
+        <button class="brick" data-lb="assets/receipts/r-priyam-fundraise.jpg"><img src="assets/receipts/r-priyam-fundraise.jpg" alt="Slack: Priyam Sodhiya on the fundraise launch, saying Arnab never said no"><span>Priyam Sodhiya on the Series A launch, Apr 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-priyam-nov25.jpg"><img src="assets/receipts/r-priyam-nov25.jpg" alt="Slack: Priyam Sodhiya on CFO Exchange 2025"><span>Priyam Sodhiya on CFO Exchange 2025, Nov 2025</span></button>
+        <button class="brick" data-lb="assets/receipts/r-sakshi-fe26.jpg"><img src="assets/receipts/r-sakshi-fe26.jpg" alt="Slack: Sakshi thanking Arnab for driving registrations"><span>Sakshi on Finance Exchange 2026, Oct 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-bluwave.jpg"><img src="assets/receipts/r-bluwave.jpg" alt="Slack: Priyam Sodhiya on the BluWave deck"><span>The BluWave partner deck, Jun 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-priyam-fe-site.jpg"><img src="assets/receipts/r-priyam-fe-site.jpg" alt="Slack: Priyam Sodhiya on the Finance Exchange website"><span>The event website idea, Sep 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-team-congrats.jpg"><img src="assets/receipts/r-team-congrats.jpg" alt="Slack: teammates congratulating Arnab, with the CEO saying it has been amazing seeing him grow"><span>Congratulations thread, Jan 2025</span></button>
+        <button class="brick" data-lb="assets/receipts/r-capterra.jpg"><img src="assets/receipts/r-capterra.jpg" alt="Slack: Priyam Sodhiya on Capterra ads learned in under a month"><span>Capterra ads, live in under a month, Jun 2024</span></button>
+        <button class="brick" data-lb="assets/receipts/r-rajat-roi.jpg"><img src="assets/receipts/r-rajat-roi.jpg" alt="Slack: Rajat Shringi saying this is amazing work"><span>The ROI calculator, Jul 2025</span></button>
+        <button class="brick" data-lb="assets/receipts/r-fire-truck.jpg"><img src="assets/receipts/r-fire-truck.jpg" alt="Slack: Bhavik calling Arnab the fire truck that shows up just in time"><span>"The fire truck that shows up just in time", Oct 2024</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="about">
+    <div class="wrap">
+      <div class="grid">
+        <div class="polas">
+          <div class="pola p1"><img src="assets/photos/sunrise-ride.jpg" alt="A motorbike parked in a misty rice field at sunrise"><span>Sunrise rides</span></div>
+          <div class="pola p2"><img src="assets/photos/rider.jpg" alt="Arnab in riding gear on a motorbike beside an old brick temple"><span>In the saddle</span></div>
+          <div class="pola p3"><img src="assets/photos/fpv-gear.jpg" alt="FPV drone, radio and goggles laid out on paving"><span>FPV</span></div>
+          <div class="pola p4"><img src="assets/photos/hamster2.jpg" alt="My hamster, nibbling a spoon of food"><span>My hamster</span></div>
+        </div>
+        <div>
+          <h2>Off the clock</h2>
+          <div class="off">
+            <div class="offc"><b>Long rides</b><span>Early starts on the bike, best at sunrise.</span></div>
+            <div class="offc"><b>FPV, in public</b><span>Learning to fly tiny drones, one reel at a time, on @flying_blind_fpv.</span>
+              <div class="fr"><div class="col"><span class="cp">Raw sim footage</span></div><div class="mid"><span class="arr"></span><span class="cl"><em>&#10022;</em>Claude</span><span class="arr"></span></div><div class="col out"><span class="cp o">Scheduled reel</span></div></div></div>
+            <div class="offc"><b>Pets</b><span>A hamster at home and two stray dogs on the street.</span></div>
+          </div>
+          <div class="before"><b>Before Zenskar</b><span class="cp">Hiration: blog 20K to 120K monthly visits</span><span class="cp">SellerApp: organic traffic up 40%</span></div>
+          <div class="heroact"><a class="btn solid" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="noopener">Say hi on LinkedIn</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Mock only. The final site gets its own domain, real video embeds and real links.</div></footer>
+
+<svg id="cd" viewBox="0 0 60 60" aria-hidden="true"><use href="#dr"/></svg>
+<div id="pop" role="tooltip" hidden></div>
+<div id="mback"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Project details" hidden></div>
+<dialog id="lb"><img id="lbimg" alt=""></dialog>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var touch = window.matchMedia("(hover: none)").matches;
+  var phone = function () { return window.matchMedia("(max-width: 700px)").matches; };
+
+  /* picture lookup: use the registry so every path resolves on the host */
+  var regMap = {};
+  Array.prototype.forEach.call(document.querySelectorAll("#reg img"), function (i) { regMap[i.getAttribute("data-p")] = i.currentSrc || i.src; });
+  function U(p) { return regMap[p] || p; }
+
+  /* ---------- data (numbers from HubSpot, Dec 21, 2026) ---------- */
+  var S = {
+    webinars: { kind: "Webinar series", title: "Webinars with CPE credit", imgs: ["assets/webinars/trustgap.jpg", "assets/webinars/nicolas.jpg", "assets/webinars/arr.jpg", "assets/webinars/ibbaka.jpg", "assets/webinars/controllers.jpg", "assets/webinars/revrec.jpg", "assets/webinars/fundamentals.jpg", "assets/webinars/cbiz.jpg"],
+      what: "Built from zero. A partner or community voice brings the audience, and CPE credit makes the hour count. Nine are tracked in HubSpot with registrations, five in 2025 and four in 2026. Three carry CPE credit. There are 33 webinars and events on zenskar.com now.",
+      did: ["HubSpot workflows, Zoom and landing pages", "A speaker management playbook", "CPE accreditation through Encoursa, a NASBA-registered sponsor", "A cheaper accreditation route for future sessions"],
+      impact: [["1,925", "registrations: 1,583 in 2025, 342 in 2026"], ["$325K", "closed-won on 9 deals with a webinar registrant"], ["$325K", "open pipeline on 6 deals with a registrant"]],
+      honest: "This is influence, not sourced pipeline. It counts deals where a contact registered for a Zenskar webinar. Most of those deals were already open, and the figure overlaps the tour and events numbers, so it is not added to the $1.3M. One clear case: a $54K closed-won deal that reopened in Oct 2026, with a contact who had registered for two 2025 webinars.",
+      links: [["All webinars", "https://www.zenskar.com/webinars-and-events"]],
+      epsHead: "Newest first. CPE webinars are tagged. Two 2026 sessions were partner-hosted, so they have no page on zenskar.com.",
+      episodes: [
+        ["Revenue Complexity Is an IPO Risk, with CBIZ", "https://www.zenskar.com/webinar/revenue-complexity-is-an-ipo-risk", "Nov 12, 2026", true, "", "assets/webinars/cbiz.jpg"],
+        ["The Trust Gap, with ApprovalMax", "https://www.zenskar.com/webinar/the-trust-gap-what-finance-teams-need-before-they-hand-a-number-to-ai", "Sep 10, 2026", true, "82 registrants", "assets/webinars/trustgap.jpg"],
+        ["Finance Fundamentals That Don't Scale, with TechCXO", "https://www.zenskar.com/webinar/finance-fundamentals-that-dont-scale", "Aug 27, 2026", true, "60 registrants", "assets/webinars/fundamentals.jpg"],
+        ["5 RevRec Edge Cases Controllers Face, with Jill Hauck", "https://www.zenskar.com/webinar/revrec-edge-cases-controllers-face-fixes", "Feb 12, 2026", false, "19 registrants", "assets/webinars/revrec.jpg"],
+        ["How Controllers Close Books in 2026, with Josh Aharonoff", "https://www.zenskar.com/webinar/how-to-close-the-books-efficiently-like-a-controller-in-2026", "Jan 22, 2026", false, "181 registrants", "assets/webinars/controllers.jpg"],
+        ["Keeping Up with ARR in a Variable Pricing World", "https://www.zenskar.com/webinar/arr-in-variable-pricing", "Sep 18, 2025", false, "120 registrants", "assets/webinars/arr.jpg"],
+        ["Monetizing AI Agents, with Ibbaka", "https://www.zenskar.com/webinar/monetizing-ai-agents", "Aug 27, 2025", false, "112 registrants", "assets/webinars/ibbaka.jpg"],
+        ["Mastering AI in Accounting, with Nicolas Boucher", "https://www.zenskar.com/webinar/mastering-ai-in-accounting", "Aug 13, 2025", false, "948 registrants", "assets/webinars/nicolas.jpg"],
+        ["How Top Finance Leaders Maximize Forecast Accuracy", "https://www.zenskar.com/webinar/how-top-finance-leaders-maximize-forecast-accuracy", "Jul 22, 2025", false, "336 registrants", "assets/webinars/forecast.jpg"],
+        ["How CFOs Turn Industry Shifts Into Strategy", "https://www.zenskar.com/webinar/adapting-at-the-top-how-cfos-navigate-industry-shifts", "Jul 11, 2025", false, "", "assets/webinars/adapting.jpg"],
+        ["How CFOs Can Lead Finance Transformation with AI, with GrowCFO", "https://www.zenskar.com/webinar/how-cfos-lead-with-ai", "Jun 17, 2025", false, "67 registrants", "assets/webinars/growcfo.jpg"],
+        ["Finance Leadership 101: The CFO Career Blueprint", "https://www.zenskar.com/webinar/cfo-career-blueprint", "Feb 6, 2025", false, "", "assets/webinars/cfocareer.jpg"]
+      ] },
+    tour: { kind: "Interactive demo", title: "Clickable product tour", imgs: ["assets/work/product-tour.jpg"],
+      what: "A self-guided tour on zenskar.com so buyers can try Zenskar before talking to sales. Launched Dec 2024, then added as a second call to action across solution pages.",
+      did: ["Built the first clickable demo and tested the flow with sales", "Launched it with a contract explainer video", "TOFU popups to invite visitors in", "HubSpot integration, so every tour is tracked and passed to BDRs", "A secondary Product Tour call to action on the solution pages"],
+      impact: [["789", "contacts first converted on the tour form"], ["$330K", "closed-won, 8 deals"], ["$344K", "active pipeline, 7 deals"]],
+      honest: "Deals linked to contacts whose first conversion was the tour form. Deals without an amount in HubSpot are left out, so these are floors.",
+      links: [["Take the tour", "https://www.zenskar.com/watch-product-tour"]] },
+    roi: { kind: "Sales enablement", title: "ROI calculator", imgs: ["assets/work/roi-calculator.jpg"],
+      what: "A detailed ROI calculator that the AEs use in live deals, with a walkthrough video and landing page copy. It lives in a sheet, not on the website.",
+      did: ["Researched and built the model", "Folded in feedback from sales leadership and the CEO", "Recorded a walkthrough video for the team", "Wrote the landing page copy"],
+      impact: [["2", "calculators: manual billing, and build vs buy"], ["Live deals", "where the AEs use it"], ["Sales-led", "no website or HubSpot footprint"]],
+      honest: "It's a sales tool, so pipeline from it can't be tracked. Sales leadership asked every AE to use it as a standout against competitors.",
+      links: [],
+      quote: ["This is amazing work!", "Rajat Shringi, Jul 2025"] },
+    cfo25: { kind: "Flagship event", title: "CFO Exchange 2025", imgs: ["assets/work/cfo-event-1.jpg", "assets/work/cfo-event-2.jpg", "assets/work/cfo25-video.jpg"],
+      what: "Nov 6, The Foundry, San Francisco. Zenskar's first flagship event, in a new city.",
+      did: ["The partner deck that landed sponsors", "Event site, speaker doc and partner docs", "Partner and speaker conversations, hundreds of attendee emails", "Social posts for every partner and speaker", "Swag and catering, vendor to delivery"],
+      impact: [["238", "registrants, 88 ICP companies"], ["$21K", "closed-won"], ["$50K + 6", "open: one priced deal, six more live deals not yet priced"]],
+      honest: "About 40 deals in HubSpot have a registrant. Counted here: the one that closed, plus deals opened after the Nov 6 event. Six live deals have no amount yet, one of them in contract, so the real value is higher than shown. Not added to the $1.3M.",
+      links: [["Aftermovie on YouTube", "https://www.youtube.com/watch?v=fVOXonhKAeQ"]],
+      quote: ["I have never seen him say no.", "Priyam Sodhiya, Nov 2025"],
+      video: { href: "https://www.youtube.com/watch?v=fVOXonhKAeQ", thumb: "assets/work/cfo25-video.jpg", label: "CFO Exchange 2025 | Official Aftermovie. Plays right here." },
+      posts: [] },
+    seriesa: { kind: "Fundraise launch", title: "The $15M Series A", imgs: ["assets/linkedin/li-seriesa-hero.jpg", "assets/work/seriesa-video.jpg"],
+      what: "Announced April 16 to 17, 2026, to finance leaders, customers and prospects in one push. I joined late and shipped the launch pieces.",
+      did: ["Launch video, produced and taken live on YouTube", "Gifting for 100+ recipients across 3 vendors", "Email and social copy, page updates, GIFs", "1,000+ LinkedIn DMs from the founders' accounts"],
+      impact: [["Day one", "Axios Pro exclusive"], ["1,000+", "founder DMs sent"], ["1.1K", "launch video views on YouTube"]],
+      honest: "The announcement ran as an Axios Pro exclusive and a Business Wire release, with a launch video and founder DMs on top. Pipeline from it can't be traced in HubSpot, so none is claimed.",
+      links: [["Business Wire", "https://www.businesswire.com/news/home/20260416872552/en/"], ["Axios Pro", "https://www.axios.com/pro/enterprise-software-deals/2026/04/17/zenskar-15m-billing-revenue-saas-pricing"], ["Blog post", "https://www.zenskar.com/blog/zenskar-raises-15m-series-a-to-make-zero-touch-finance-a-reality"]],
+      quote: ["You never said no. Not once.", "Priyam Sodhiya, Apr 2026"],
+      video: { href: "https://www.youtube.com/watch?v=jRb2ybvrSwU", thumb: "assets/work/seriesa-video.jpg", label: "The launch video, from Zenskar on YouTube." },
+      posts: [["assets/linkedin/li-company-post.jpg", "LinkedIn: the Zenskar company page"], ["assets/linkedin/li-team-post.jpg", "LinkedIn: a teammate's announcement post"], ["assets/linkedin/li-founder-video.jpg", "LinkedIn: the founder video post, reshared by Rajat"]],
+       },
+    fe26: { kind: "Flagship event", title: "Finance Exchange 2026", imgs: ["assets/work/fe26-room-stats.jpg", "assets/work/fe26-recap-panel.jpg", "assets/work/fe26-site-hero.jpg"],
+      what: "Oct 15, The Melody, San Francisco. Co-hosted with Bessemer's Jeff Epstein. Tickets were approval-gated, so the push had to bring the right people.",
+      did: ["12-week registration tracker and outreach flows", "Tracked post drafts for 12 past speakers", "Reactivation campaign for past attendees", "The idea and copy for the event website", "Sponsorship deck, speaker pitch, partner posts"],
+      impact: [["336", "registrants, 200+ in the room"], ["$260K", "new pipeline, 5 deals in Discovery to POC"], ["0", "closed-won so far"]],
+      honest: "Nine weeks after the event, nothing has closed yet. Enterprise finance cycles run long, so this keeps moving.",
+      links: [["Event site and recap", "https://www.zenskar.com/finance-exchange"]],
+      quote: ["The new website for Finance Exchange really looks killer.", "Priyam Sodhiya, Sep 2026"],
+      video: { href: "https://www.zenskar.com/finance-exchange", wistia: "d575gchm2k", thumb: "assets/work/fe26-recap-panel.jpg", label: "The Finance Exchange 2026 after-movie. Plays right here." },
+      posts: [["assets/linkedin/li-fe26-invite.jpg", "LinkedIn: Apurv's invite post"]] },
+    cases: { kind: "Customer stories", title: "10+ customer stories", imgs: ["assets/work/case-thriva-cyflare.jpg", "assets/work/case-cards-pontera-iink.jpg", "assets/work/case-indigov-video.jpg"],
+      what: "A program built from scratch: research, interview, write, approve, design. A testimonial video series is next.",
+      did: ["Researched each customer from calls, CRM, Slack and email", "Interviewed the customer and wrote the story", "Ran account manager and customer approvals", "Worked with design on layout and collateral", "Built a testimonials repository across ten accounts"],
+      impact: [["10+", "stories live"], ["80%", "faster month-end close at IndiGov"], ["Video", "IndiGov tells its story on camera"]],
+      honest: "HubSpot first-touch tracking on case study pages is thin, so no pipeline is claimed for the stories.",
+      links: [["All stories", "https://www.zenskar.com/case-study"]],
+      video: { href: "https://www.zenskar.com/case-study/indigov", wistia: "aip8h6w6e6", thumb: "assets/work/case-indigov-video.jpg", label: "IndiGov: automated revenue recognition, month-end close cut by 80%. Plays right here." } },
+    comp: { kind: "Competitive intelligence", title: "Comparison pages and battlecards", imgs: ["assets/work/comp-chargebee.jpg", "assets/work/comp-zuora.jpg"],
+      what: "So sales can win against bigger, better-funded names.",
+      did: ["10+ comparison and alternatives pages", "Battlecards for 8 competitors", "2 ROI calculators and a CPQ versus billing argument", "Partner decks and integration one-pagers", "A competitor events tracker, 11+ companies"],
+      impact: [["$95K", "closed-won, 2 deals"], ["$250K", "active pipeline, 4 deals"], ["10+", "pages live"]],
+      honest: "Deals whose contact first landed on a comparison or alternatives page. The old $115K figure used a different cut, so I'd use this one.",
+      links: [["vs Chargebee", "https://www.zenskar.com/compare/chargebee"], ["vs Zuora", "https://www.zenskar.com/alternatives/zuora"], ["vs Stripe Billing", "https://www.zenskar.com/alternatives/stripe-billing"], ["vs Ordway", "https://www.zenskar.com/alternatives/ordway"]] }
+  };
+  var A = {
+    cs: { tag: "AI workflow", title: "Case study engine", what: "Before each interview, a Claude workflow pulls the call recordings, the people and titles, the pain point and the decision story from Avoma, HubSpot, Slack and email. I interview, write and take it through approvals.", stack: ["Claude", "Avoma", "HubSpot", "Slack"], proof: "10+ stories live. Sales credits two with won deals ($60K and $20K)." },
+    partner: { tag: "AI workflow", title: "Partner announcement kit", what: "For each newly signed partner, the workflow researches email, Slack, HubSpot and call notes first, then drafts the partner case study, the blog and the LinkedIn announcement for me to edit.", stack: ["Claude", "HubSpot", "Slack", "Avoma"], proof: "First run: SOAProjects. Second: Echo Park Consulting." },
+    screen: { tag: "AI workflow", title: "Event guest screening", what: "Paste a name, email or LinkedIn URL. The workflow checks the person against our ICP and tells me whether to approve the ticket.", stack: ["Claude", "LinkedIn", "HubSpot"], proof: "Finance Exchange 2026: 96 of 218 approved guests were ICP finance leaders." },
+    clips: { tag: "AI workflow", title: "Webinar clips", what: "Cuts a long recording, such as a webinar, panel or customer call, into short branded clips for LinkedIn and other feeds.", stack: ["Claude", "Video tools"] },
+    founder: { tag: "Founder brand", title: "Founder content engine", what: "A thought-leadership calendar for the CEO's personal account: three posts a week from Jul 27 to Oct 15, grounded in what finance teams asked about in high-value demos, plus founder-voice posts about customers.", stack: ["Claude", "HubSpot", "Avoma"] },
+    dms: { tag: "Founder brand", title: "Founder-led outreach", what: "A 1,000+ recipient LinkedIn DM campaign from the founders' own accounts on Series A launch day, and personal post drafts for every partner, speaker and Jeff Epstein at CFO Exchange 2025.", stack: ["LinkedIn", "HubSpot", "Clay"], proof: "The CFO Exchange posts drove close to 150 registrations, per Priyam." }
+  };
+  var T = {
+    total: ["How I get to $1.3M", "HubSpot, Dec 21, 2026. De-duplicated by deal.", ["Closed-won, $440K: tour $330K, comparison pages $35K more, CFO Exchange $21K, webinars $54K", "Active pipeline, $854K: tour $344K, comparison pages $200K more, Finance Exchange $260K, CFO Exchange $50K"], "Matched on first conversion, first page seen or event registration. Deals without an amount are left out.", "wide"],
+    join: ["Joined as a generalist", "Feb 2024. PMM Generalist, one of the first three marketing hires."],
+    reviews: ["G2 and Capterra live", "Learned Capterra ads from zero and got a demo in under a month (Jun 2024). Worked the G2 review push alongside it."],
+    tour: ["Clickable product tour", "Dec 2024. 789 contacts have first converted on the tour form since. $330K closed-won, $344K active.", null, null, "story"],
+    senior: ["Senior PMM and Growth", "Feb 2025. Promoted to Senior PMM and Growth Marketing. Also shipped the under-2-minute product explainer video."],
+    webinars: ["Webinar series", "Nine tracked webinars since 2025 drew 1,925 registrations. Registrants sit on $325K of closed-won deals and $325K of open pipeline. Three webinars carry CPE credit.", null, "Influence, not sourced pipeline. Overlaps other programs.", "story"],
+    roi: ["ROI calculator", "Jul 2025. A detailed calculator that sales leadership wanted every AE using as a standout against competitors.", null, null, "story"],
+    cfo: ["CFO Exchange", "Nov 6, 2025. First flagship event: 238 registrants, $21K closed-won, 25 deals opened since.", null, null, "story"],
+    seriesa: ["Series A launch", "Apr 16 to 17, 2026. $15M round, launch video, 1,000+ founder DMs, Axios Pro exclusive.", null, null, "story"],
+    fe: ["Finance Exchange", "Oct 15, 2026. 336 registrants, 200+ in the room, $260K new pipeline across 5 deals.", null, null, "story"]
+  };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* ---------- big story card ---------- */
+  var modal = document.getElementById("modal"), mback = document.getElementById("mback"), root = document.documentElement;
+  var mCur = null, entered = false, openT = null, closeT = null;
+
+  function storyHTML(s) {
+    var h = '<button class="mx" type="button" aria-label="Close">&times;</button>';
+    h += '<div class="mhero"><img class="bg" src="' + esc(U(s.imgs[0])) + '" alt=""><img class="fg" src="' + esc(U(s.imgs[0])) + '" alt=""><div class="mgrad"></div><div class="mtitle"><span class="chip">' + esc(s.kind) + '</span><h3>' + esc(s.title) + '</h3></div></div>';
+    if (s.imgs.length > 1) {
+      h += '<div class="mthumbs">';
+      s.imgs.forEach(function (p, i) { h += '<button type="button" class="' + (i === 0 ? "on" : "") + '" data-hero="' + esc(p) + '" aria-label="Show picture ' + (i + 1) + '"><img src="' + esc(U(p)) + '" alt=""></button>'; });
+      h += '</div>';
+    }
+    h += '<div class="mbody"><p class="pw">' + esc(s.what) + '</p><div class="imp3">';
+    s.impact.forEach(function (m) { h += '<div><b class="num">' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div>'; });
+    h += '</div><div class="m2"><div><h4>What I did</h4><ul>';
+    s.did.forEach(function (d) { h += '<li>' + esc(d) + '</li>'; });
+    h += '</ul></div><div>';
+    if (s.honest) h += '<p class="honest">' + esc(s.honest) + '</p>';
+    if (s.links && s.links.length) {
+      h += '<div class="plinks">';
+      (s.links || []).forEach(function (l) { h += '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>'; });
+      h += '</div>';
+    }
+    if (s.quote) h += '<p class="pq">' + esc(s.quote[0]) + '<small>' + esc(s.quote[1]) + '</small></p>';
+    h += '</div></div></div>';
+    var hasPosts = s.posts && s.posts.length;
+    if (s.video || s.episodes || hasPosts) {
+      h += '<div class="mbot' + (s.video && hasPosts ? ' two' : '') + '">';
+      if (s.video) { var yt = (s.video.href.match(/youtube\.com\/watch\?v=([\w-]{11})/) || [])[1], wi = s.video.wistia; h += '<div><h4>Video</h4>' + ((yt || wi) ? '<button class="vid" type="button" data-yt="' + (yt || "") + '" data-w="' + (wi || "") + '" aria-label="Play video"><img src="' + esc(U(s.video.thumb)) + '" alt=""><span class="pb"></span></button>' : '<a class="vid" href="' + esc(s.video.href) + '" target="_blank" rel="noopener"><img src="' + esc(U(s.video.thumb)) + '" alt=""><span class="pb"></span></a>') + '<p class="vcap">' + esc(s.video.label) + '</p></div>'; }
+      if (hasPosts) {
+        h += '<div><h4>On LinkedIn</h4><div class="posts">';
+        s.posts.forEach(function (p) { h += '<button type="button" data-lbm="' + esc(p[0]) + '"><img src="' + esc(U(p[0])) + '" alt=""><span>' + esc(p[1]) + '</span></button>'; });
+        h += '</div></div>';
+      }
+      if (s.episodes) {
+        h += '<div><p class="epsh">' + esc(s.epsHead) + '</p><ul class="eps">';
+        s.episodes.forEach(function (e) { h += '<li>' + (e[5] ? '<img src="' + esc(U(e[5])) + '" alt="">' : '<div class="ph">Zenskar<br>webinar</div>') + '<div class="t">' + (e[1] ? '<a href="' + esc(e[1]) + '" target="_blank" rel="noopener">' + esc(e[0]) + '</a>' : '<span class="lt">' + esc(e[0]) + '</span>') + '<small>' + esc(e[2]) + (e[3] ? ' <span class="cpe">CPE</span>' : '') + (e[4] ? ' ' + esc(e[4]) : '') + '</small></div></li>'; });
+        h += '</ul></div>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+  function aiHTML(a) {
+    var h = '<button class="mx" type="button" aria-label="Close">&times;</button><div class="mnote"><div class="pk">' + esc(a.tag) + '</div><h3>' + esc(a.title) + '</h3><p class="pw">' + esc(a.what) + '</p><div class="stack">';
+    a.stack.forEach(function (t) { h += '<span>' + esc(t) + '</span>'; });
+    h += '</div>';
+    if (a.proof) h += '<p class="proof">' + esc(a.proof) + '</p>';
+    return h + '</div>';
+  }
+
+  function openModal(el, html, narrow) {
+    clearTimeout(closeT); hideTip();
+    mCur = el; entered = false;
+    modal.className = narrow ? "narrow" : "";
+    modal.innerHTML = html; modal.hidden = false; modal.scrollTop = 0;
+    mback.classList.add("on"); root.classList.add("lock");
+    var r = el.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    if (reduce) { modal.style.opacity = "1"; modal.style.transform = phone() ? "none" : "translate(-50%, -50%)"; }
+    else if (phone()) {
+      modal.style.transition = "none"; modal.style.opacity = "1"; modal.style.transform = "translateY(100%)";
+      void modal.offsetWidth;
+      modal.style.transition = "transform .34s cubic-bezier(.2,.9,.3,1)"; modal.style.transform = "translateY(0)";
+    } else {
+      var dx = r.left + r.width / 2 - vw / 2, dy = r.top + r.height / 2 - vh / 2;
+      modal.style.transition = "none"; modal.style.opacity = "0";
+      modal.style.transform = "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(.3)";
+      void modal.offsetWidth;
+      modal.style.transition = "transform .36s cubic-bezier(.2,.9,.3,1), opacity .2s ease";
+      modal.style.opacity = "1"; modal.style.transform = "translate(-50%, -50%) scale(1)";
+    }
+    var x = modal.querySelector(".mx"); if (x) { x.addEventListener("click", closeModal); }
+    Array.prototype.forEach.call(modal.querySelectorAll("[data-hero]"), function (b) {
+      b.addEventListener("click", function () {
+        var src = U(b.getAttribute("data-hero"));
+        modal.querySelector(".mhero .bg").src = src; modal.querySelector(".mhero .fg").src = src;
+        Array.prototype.forEach.call(modal.querySelectorAll("[data-hero]"), function (o) { o.classList.toggle("on", o === b); });
+      });
+    });
+    Array.prototype.forEach.call(modal.querySelectorAll("[data-lbm]"), function (b) {
+      b.addEventListener("click", function () { lbimg.src = U(b.getAttribute("data-lbm")); if (lb.showModal) lb.showModal(); });
+    });
+  }
+  function closeModal() {
+    clearTimeout(openT); clearTimeout(closeT);
+    if (modal.hidden) return;
+    if (reduce) { modal.style.transition = "none"; }
+    else if (phone()) { modal.style.transition = "transform .26s ease"; modal.style.transform = "translateY(100%)"; }
+    else { modal.style.transition = "transform .22s ease, opacity .18s ease"; modal.style.opacity = "0"; modal.style.transform = "translate(-50%, -50%) scale(.94)"; }
+    mback.classList.remove("on"); root.classList.remove("lock");
+    var prev = mCur; mCur = null;
+    closeT = setTimeout(function () { modal.hidden = true; }, reduce ? 0 : 270);
+    if (prev && prev.focus) prev.focus({ preventScroll: true });
+  }
+  mback.addEventListener("click", closeModal);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); hideTip(); } });
+
+  /* ---------- small tooltips ---------- */
+  var pop = document.getElementById("pop"), tipEl = null, tipT = null;
+  function tipHTML(t) {
+    var h = '<div class="tipb"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span>';
+    if (t[2]) { h += '<ul>'; t[2].forEach(function (x) { h += '<li>' + esc(x) + '</li>'; }); h += '</ul>'; }
+    if (t[3]) h += '<i>' + esc(t[3]) + '</i>';
+    if (t[4] === "story") h += '<em>' + (touch ? "Tap again for the full story" : "Click for the full story") + '</em>';
+    return h + '</div>';
+  }
+  function showTip(el, id) {
+    var t = T[id]; tipEl = el;
+    pop.className = (t[4] === "wide" || t[5] === "wide") ? "wide" : "";
+    pop.innerHTML = tipHTML(t); pop.hidden = false; pop.style.visibility = "hidden";
+    var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(12, Math.min(vw - w - 12, r.left + r.width / 2 - w / 2));
+    var top = r.top - h - 12; if (top < 12) top = r.bottom + 12;
+    top = Math.max(12, Math.min(vh - h - 12, top));
+    pop.style.left = left + "px"; pop.style.top = top + "px"; pop.style.visibility = "visible";
+  }
+  function hideTip() { clearTimeout(tipT); pop.hidden = true; tipEl = null; }
+
+  /* ---------- wire triggers ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pop]"), function (el) {
+    var key = el.getAttribute("data-pop"), type = key.charAt(0), id = key.slice(2), story = el.getAttribute("data-story");
+    function open() {
+      if (type === "s") openModal(el, storyHTML(S[id]), false);
+      else if (type === "a") openModal(el, aiHTML(A[id]), true);
+    }
+    if (type === "s" || type === "a") {
+      el.addEventListener("click", function () { open(); });
+    } else {
+      el.addEventListener("mouseenter", function () { if (touch) return; clearTimeout(tipT); tipT = setTimeout(function () { showTip(el, id); }, 100); });
+      el.addEventListener("mouseleave", function () { clearTimeout(tipT); tipT = setTimeout(hideTip, 120); });
+      el.addEventListener("focus", function () { if (!touch) showTip(el, id); });
+      el.addEventListener("blur", hideTip);
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (touch) { if (story && tipEl === el) { hideTip(); openModal(el, storyHTML(S[story]), false); } else if (tipEl === el) hideTip(); else showTip(el, id); return; }
+        if (story) { hideTip(); openModal(el, storyHTML(S[story]), false); } else if (tipEl === el) hideTip(); else showTip(el, id);
+      });
+    }
+  });
+  document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && !(tipEl && tipEl.contains(e.target))) hideTip(); });
+  window.addEventListener("scroll", function () { if (!pop.hidden && !touch) hideTip(); }, { passive: true });
+
+  /* ---------- count up ---------- */
+  function countTo(el, to, ms, fmt) {
+    if (reduce) { el.textContent = fmt(to); return; }
+    var t0 = performance.now();
+    (function step(t) { var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  var money = function (v) { return "$" + v.toFixed(1) + "M"; };
+  setTimeout(function () { countTo(document.getElementById("total"), 1.3, 1600, money); }, 500);
+
+  /* ---------- scroll reveals ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target; io.unobserve(el);
+      if (el.id === "runbox") startRun(); else el.classList.add("in");
+    });
+  }, { threshold: 0.12 }) : null;
+  var vh0 = window.innerHeight;
+  if (io && !reduce) {
+    Array.prototype.forEach.call(document.querySelectorAll(".sec-head, .work, .aigrid, .bricks, .close .grid, .payoff"), function (el) {
+      if (el.getBoundingClientRect().top > vh0 * 0.9) { el.classList.add("armed"); io.observe(el); }
+    });
+    var rb = document.getElementById("runbox");
+    if (rb.getBoundingClientRect().top > vh0 * 0.85) { rb.classList.add("armed"); io.observe(rb); } else { startRun(); }
+  }
+  function checkArmed() {
+    Array.prototype.forEach.call(document.querySelectorAll(".armed:not(.in)"), function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9 && r.bottom > 0) { if (io) io.unobserve(el); if (el.id === "runbox") startRun(); else el.classList.add("in"); }
+    });
+  }
+  window.addEventListener("scroll", checkArmed, { passive: true });
+  window.addEventListener("resize", checkArmed);
+
+  /* ---------- timeline run ---------- */
+  var runT = null;
+  function startRun() {
+    var rb = document.getElementById("runbox");
+    rb.classList.remove("armed"); rb.classList.remove("play");
+    void rb.offsetWidth; rb.classList.add("play");
+    var po = document.getElementById("payoff");
+    clearTimeout(runT); po.textContent = money(0);
+    runT = setTimeout(function () { countTo(po, 1.3, 1400, money); }, reduce ? 0 : (window.matchMedia("(max-width: 900px)").matches ? 2400 : 5800));
+  }
+  document.getElementById("replay").addEventListener("click", startRun);
+  if (!io || reduce) { document.getElementById("payoff").textContent = "$1.3M"; }
+
+  /* ---------- cursor drone ---------- */
+  var cd = document.getElementById("cd"), hero = document.getElementById("hero");
+  if (!touch && !reduce) {
+    var mx = 0, my = 0, cx = -60, cy = -60;
+    hero.addEventListener("mouseenter", function () { cd.classList.add("on"); });
+    hero.addEventListener("mouseleave", function () { cd.classList.remove("on"); });
+    window.addEventListener("mousemove", function (e) { mx = e.clientX + 16; my = e.clientY - 34; });
+    (function loop() {
+      cx += (mx - cx) * 0.12; cy += (my - cy) * 0.12;
+      cd.style.transform = "translate(" + cx + "px," + cy + "px) rotate(" + Math.max(-18, Math.min(18, (mx - cx) * 0.4)) + "deg)";
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- receipts lightbox ---------- */
+  var lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lb]"), function (b) {
+    b.addEventListener("click", function () { var im = b.querySelector("img"); lbimg.src = im ? (im.currentSrc || im.src) : b.getAttribute("data-lb"); if (lb.showModal) lb.showModal(); });
+  });
+  lb.addEventListener("click", function () { lb.close(); });
+
+  modal.addEventListener("click", function (e) {
+    var v = e.target.closest && e.target.closest(".vid[data-yt]"); if (!v) return;
+    v.removeAttribute("aria-label");
+    var f = document.createElement("iframe");
+    var w = v.getAttribute("data-w");
+    f.src = w ? "https://fast.wistia.net/embed/iframe/" + w + "?autoPlay=true" : "https://www.youtube-nocookie.com/embed/" + v.getAttribute("data-yt") + "?autoplay=1&rel=0";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Video";
+    v.innerHTML = ""; v.appendChild(f); v.removeAttribute("data-yt"); v.style.cursor = "default";
+  });
+  /* ---------- clock ---------- */
+  function tick() {
+    try { document.getElementById("clock").textContent = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }).format(new Date()).toUpperCase(); }
+    catch (e) { document.getElementById("clock").textContent = "IST"; }
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
