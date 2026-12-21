@@ -90,7 +90,10 @@ body.hide-notes .note { display: none; }
 @keyframes draw { to { background-size: 100% 100%; } }
 .role { margin-top: 18px; font-family: var(--font-display); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); }
 .lede { margin-top: 8px; color: var(--muted); font-size: 17px; max-width: 52ch; }
-.heroact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; align-items: center; }
+.heroact { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 24px; }
+.heroact .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.tlink { font-weight: 800; color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--sun); padding-bottom: 1px; }
+.tlink:hover { color: var(--accent); }
 .total { display: inline-flex; align-items: center; gap: 12px; background: var(--sun); border: 2.5px solid var(--ink); border-radius: 18px; padding: 8px 18px 8px 14px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg); cursor: help; transition: transform .15s; font-family: inherit; color: inherit; }
 .total:hover { transform: rotate(0) scale(1.03); }
 .total b { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; }
@@ -133,9 +136,6 @@ body.hide-notes .note { display: none; }
 .n.up .stem { top: 176px; height: 49px; } .n.dn .stem { top: 225px; height: 50px; }
 .tcard { position: absolute; left: -104px; width: 208px; background: var(--c); border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px 12px 12px; box-shadow: 4px 4px 0 var(--ink); text-align: left; color: inherit; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .n.up .tcard { bottom: 274px; } .n.dn .tcard { top: 275px; }
-.tcard:not([data-pop]) { cursor: default; }
-.tcard:not([data-pop]):hover { transform: none; box-shadow: 4px 4px 0 var(--ink); }
-.tcard:hover, .tcard:focus-visible { transform: translateY(-4px) rotate(-1.2deg); box-shadow: 7px 7px 0 var(--ink); }
 .tcard .d { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 999px; }
 .tcard h3 { font-size: 18px; margin: 7px 0 3px; font-weight: 800; line-height: 1.08; }
 .tcard p { font-size: 13px; line-height: 1.3; }
@@ -164,7 +164,8 @@ body.hide-notes .note { display: none; }
 .proj:nth-child(odd) { transform: rotate(-.6deg); } .proj:nth-child(even) { transform: rotate(.6deg); }
 .proj:hover, .proj:focus-visible { transform: translateY(-5px) rotate(0); box-shadow: 8px 10px 0 var(--ink); }
 .proj .im { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); border-bottom: 2.5px solid var(--ink); }
-.proj .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.proj .im img { width: 100%; height: 100%; object-fit: cover; opacity: .38; filter: saturate(.7); transition: transform .5s, opacity .3s; }
+.proj:hover .im img, .proj:focus-visible .im img { opacity: .8; }
 .proj:hover .im img { transform: scale(1.07); }
 .proj .ix { position: absolute; left: 10px; top: 10px; background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 800; padding: 1px 9px; }
 .proj .plus { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; transition: transform .25s, background .25s; }
@@ -469,16 +470,11 @@ footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
           <h1><span class="hi">Hi, I'm Arnab.</span><span class="ln"><span>I turn messaging</span></span><span class="ln"><span>into <mark>pipeline</mark></span></span><span class="ln"><span>and <mark class="mk2">revenue</mark>.</span></span></h1>
           <p class="role">Senior PMM and GTM Generalist, AI-Native B2B SaaS</p>
           <p class="lede">One of the first three marketers at Zenskar, the AI-native revenue automation platform, where I built marketing from zero to one.</p>
-          <div class="heroact">
-            <div class="total"><b class="num" id="total">$0.0M</b><span>closed-won and<br>active pipeline</span></div>
-            <a class="btn accent" href="#run">Watch the run</a>
-            <a class="btn" href="#work">See the projects</a>
-          </div>
+          <div class="heroact"><div class="total"><b class="num" id="total">$0.0M</b><span>closed-won and<br>active pipeline</span></div><div class="ctas"><a class="btn accent" href="#work">See the projects</a><a class="tlink" href="#run">Watch the run <span aria-hidden="true">&darr;</span></a></div></div>
         </div>
         <div class="photo-wrap">
           <div class="photo"><img fetchpriority="high" decoding="async" src="assets/photos/arnab-portrait.jpg" alt="Portrait of Arnab Ghosh, smiling, in glasses"></div>
           <span class="float f1">Feb 2024 to now</span>
-          <span class="float f2">FPV pilot in training</span>
         </div>
       </div>
     </div>
@@ -491,26 +487,26 @@ footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
 
   <section class="sec" id="run">
     <div class="wrap">
-      <div class="sec-head"><h2>The Zenskar run</h2><p>Feb 2024 to now. Hover a card for a peek, click it for the full story.</p></div>
+      <div class="sec-head"><h2>The Zenskar run</h2><p>Feb 2024 to now.</p></div>
       <div class="run" id="runbox">
         <div class="road"><div class="fill"></div></div>
         <div class="drone" aria-hidden="true"><svg><use href="#dr"/></svg></div>
-        <div class="n up c1" style="--i:0"><span class="dot"></span><span class="stem"></span><button class="tcard"><span class="d">Feb 2024</span><h3>Joined as a generalist</h3><p>One of the first three marketers.</p></button></div>
-        <div class="n dn c2" style="--i:1"><span class="dot"></span><span class="stem"></span><button class="tcard"><span class="d">Jun 2024</span><h3>G2 and Capterra live</h3><p>Reviews and ads, from zero.</p></button></div>
-        <div class="n up c3" style="--i:2"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:tour"><span class="d">Dec 2024</span><h3>Clickable product tour</h3><p>$330K closed-won since.</p></button></div>
-        <div class="n dn c1" style="--i:3"><span class="dot"></span><span class="stem"></span><button class="tcard"><span class="d">Feb 2025</span><h3>Senior PMM and Growth</h3><p>Promoted a year in.</p></button></div>
-        <div class="n up c2" style="--i:4"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:webinars"><span class="d">2025-26</span><h3>Webinar series</h3><p>9 webinars, 1,925 registrations.</p></button></div>
-        <div class="n dn c3" style="--i:5"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:roi"><span class="d">Jul 2025</span><h3>ROI calculator</h3><p>The AEs' tool in live deals.</p></button></div>
-        <div class="n up c1" style="--i:6"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:cfo25"><span class="d">Nov 2025</span><h3>CFO Exchange</h3><p>First flagship, 238 registrants.</p></button></div>
-        <div class="n dn c2" style="--i:7"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:seriesa"><span class="d">Apr 2026</span><h3>Series A launch</h3><p>$15M, Axios Pro exclusive.</p></button></div>
-        <div class="n up c3" style="--i:8"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:fe26"><span class="d">Oct 2026</span><h3>Finance Exchange</h3><p>336 registrants, $260K pipeline.</p></button></div>
+        <div class="n up c1" style="--i:0"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Feb 2024</span><h3>Joined as a generalist</h3><p>One of the first three marketers.</p></div></div>
+        <div class="n dn c2" style="--i:1"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Jun 2024</span><h3>G2 and Capterra live</h3><p>Reviews and ads, from zero.</p></div></div>
+        <div class="n up c3" style="--i:2"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Dec 2024</span><h3>Clickable product tour</h3><p>$330K closed-won since.</p></div></div>
+        <div class="n dn c1" style="--i:3"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Feb 2025</span><h3>Senior PMM and Growth</h3><p>Promoted a year in.</p></div></div>
+        <div class="n up c2" style="--i:4"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">2025-26</span><h3>Webinar series</h3><p>9 webinars, 1,925 registrations.</p></div></div>
+        <div class="n dn c3" style="--i:5"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Jul 2025</span><h3>ROI calculator</h3><p>The AEs' tool in live deals.</p></div></div>
+        <div class="n up c1" style="--i:6"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Nov 2025</span><h3>CFO Exchange</h3><p>First flagship, 238 registrants.</p></div></div>
+        <div class="n dn c2" style="--i:7"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Apr 2026</span><h3>Series A launch</h3><p>$15M, Axios Pro exclusive.</p></div></div>
+        <div class="n up c3" style="--i:8"><span class="dot"></span><span class="stem"></span><div class="tcard"><span class="d">Oct 2026</span><h3>Finance Exchange</h3><p>336 registrants, $260K pipeline.</p></div></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head"><h2>My significant projects</h2><p>Hover to see which ones open. Click one and it opens big, with the picture first.</p></div>
+      <div class="sec-head"><h2>My significant projects</h2><p>Click a project to open the full story.</p></div>
       <div class="work">
         <button class="proj" data-pop="s:webinars" aria-haspopup="dialog"><div class="im"><img loading="lazy" decoding="async" src="assets/work/webinar-trust-gap.jpg" alt="Webinar card: The Trust Gap"><span class="ix">01</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Webinar series</span><h3>Webinars with CPE credit</h3><div class="st"><b class="num">1,925</b><span>registrations, 9 webinars since 2025</span></div><div class="st2"><em>Influence</em><span>$325K won, $325K open on deals with a registrant</span></div></div></button>
         <button class="proj" data-pop="s:tour" aria-haspopup="dialog"><div class="im"><img loading="lazy" decoding="async" src="assets/work/product-tour.jpg" alt="Zenskar interactive product tour page"><span class="ix">02</span><span class="plus">+</span><span class="cta">Open the story +</span></div><div class="tx"><span class="k">Interactive demo</span><h3>Clickable product tour</h3><div class="st"><b class="num">$330K</b><span>closed-won deals</span></div><div class="st2"><em>Also</em><span>+ $344K open pipeline, 7 deals</span></div></div></button>
