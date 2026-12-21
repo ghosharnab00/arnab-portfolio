@@ -133,6 +133,8 @@ body.hide-notes .note { display: none; }
 .n.up .stem { top: 176px; height: 49px; } .n.dn .stem { top: 225px; height: 50px; }
 .tcard { position: absolute; left: -104px; width: 208px; background: var(--c); border: 2.5px solid var(--ink); border-radius: 16px; padding: 10px 12px 12px; box-shadow: 4px 4px 0 var(--ink); text-align: left; color: inherit; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .n.up .tcard { bottom: 274px; } .n.dn .tcard { top: 275px; }
+.tcard:not([data-pop]) { cursor: default; }
+.tcard:not([data-pop]):hover { transform: none; box-shadow: 4px 4px 0 var(--ink); }
 .tcard:hover, .tcard:focus-visible { transform: translateY(-4px) rotate(-1.2deg); box-shadow: 7px 7px 0 var(--ink); }
 .tcard .d { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 999px; }
 .tcard h3 { font-size: 18px; margin: 7px 0 3px; font-weight: 800; line-height: 1.08; }
@@ -464,11 +466,11 @@ footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
       <div class="grid">
         <div>
           <div class="stickers"><span class="sticker s1">One of the first 3 marketers at Zenskar</span><span class="sticker s2">Kolkata, <span id="clock" class="num">now</span></span></div>
-          <h1><span class="hi">Hi, I'm Arnab.</span><span class="ln"><span>Clear messaging</span></span><span class="ln"><span>that drives <mark>pipeline</mark></span></span><span class="ln"><span>and <mark class="mk2">revenue</mark>.</span></span></h1>
+          <h1><span class="hi">Hi, I'm Arnab.</span><span class="ln"><span>I turn messaging</span></span><span class="ln"><span>into <mark>pipeline</mark></span></span><span class="ln"><span>and <mark class="mk2">revenue</mark>.</span></span></h1>
           <p class="role">Senior PMM and GTM Generalist, AI-Native B2B SaaS</p>
           <p class="lede">One of the first three marketers at Zenskar, the AI-native revenue automation platform, where I built marketing from zero to one.</p>
           <div class="heroact">
-            <button class="total" type="button" data-pop="t:total"><b class="num" id="total">$0.0M</b><span>closed-won and<br>active pipeline</span></button>
+            <div class="total"><b class="num" id="total">$0.0M</b><span>closed-won and<br>active pipeline</span></div>
             <a class="btn accent" href="#run">Watch the run</a>
             <a class="btn" href="#work">See the projects</a>
           </div>
@@ -493,17 +495,16 @@ footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
       <div class="run" id="runbox">
         <div class="road"><div class="fill"></div></div>
         <div class="drone" aria-hidden="true"><svg><use href="#dr"/></svg></div>
-        <div class="n up c1" style="--i:0"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:join"><span class="d">Feb 2024</span><h3>Joined as a generalist</h3><p>One of the first three marketers.</p></button></div>
-        <div class="n dn c2" style="--i:1"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:reviews"><span class="d">Jun 2024</span><h3>G2 and Capterra live</h3><p>Reviews and ads, from zero.</p></button></div>
-        <div class="n up c3" style="--i:2"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:tour" data-story="tour"><span class="d">Dec 2024</span><h3>Clickable product tour</h3><p>$330K closed-won since.</p></button></div>
-        <div class="n dn c1" style="--i:3"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:senior"><span class="d">Feb 2025</span><h3>Senior PMM and Growth</h3><p>Promoted a year in.</p></button></div>
-        <div class="n up c2" style="--i:4"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:webinars" data-story="webinars"><span class="d">2025-26</span><h3>Webinar series</h3><p>9 webinars, 1,925 registrations.</p></button></div>
-        <div class="n dn c3" style="--i:5"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:roi" data-story="roi"><span class="d">Jul 2025</span><h3>ROI calculator</h3><p>The AEs' tool in live deals.</p></button></div>
-        <div class="n up c1" style="--i:6"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:cfo" data-story="cfo25"><span class="d">Nov 2025</span><h3>CFO Exchange</h3><p>First flagship, 238 registrants.</p></button></div>
-        <div class="n dn c2" style="--i:7"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:seriesa" data-story="seriesa"><span class="d">Apr 2026</span><h3>Series A launch</h3><p>$15M, Axios Pro exclusive.</p></button></div>
-        <div class="n up c3" style="--i:8"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="t:fe" data-story="fe26"><span class="d">Oct 2026</span><h3>Finance Exchange</h3><p>336 registrants, $260K pipeline.</p></button></div>
+        <div class="n up c1" style="--i:0"><span class="dot"></span><span class="stem"></span><button class="tcard"><span class="d">Feb 2024</span><h3>Joined as a generalist</h3><p>One of the first three marketers.</p></button></div>
+        <div class="n dn c2" style="--i:1"><span class="dot"></span><span class="stem"></span><button class="tcard"><span class="d">Jun 2024</span><h3>G2 and Capterra live</h3><p>Reviews and ads, from zero.</p></button></div>
+        <div class="n up c3" style="--i:2"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:tour"><span class="d">Dec 2024</span><h3>Clickable product tour</h3><p>$330K closed-won since.</p></button></div>
+        <div class="n dn c1" style="--i:3"><span class="dot"></span><span class="stem"></span><button class="tcard"><span class="d">Feb 2025</span><h3>Senior PMM and Growth</h3><p>Promoted a year in.</p></button></div>
+        <div class="n up c2" style="--i:4"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:webinars"><span class="d">2025-26</span><h3>Webinar series</h3><p>9 webinars, 1,925 registrations.</p></button></div>
+        <div class="n dn c3" style="--i:5"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:roi"><span class="d">Jul 2025</span><h3>ROI calculator</h3><p>The AEs' tool in live deals.</p></button></div>
+        <div class="n up c1" style="--i:6"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:cfo25"><span class="d">Nov 2025</span><h3>CFO Exchange</h3><p>First flagship, 238 registrants.</p></button></div>
+        <div class="n dn c2" style="--i:7"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:seriesa"><span class="d">Apr 2026</span><h3>Series A launch</h3><p>$15M, Axios Pro exclusive.</p></button></div>
+        <div class="n up c3" style="--i:8"><span class="dot"></span><span class="stem"></span><button class="tcard" data-pop="s:fe26"><span class="d">Oct 2026</span><h3>Finance Exchange</h3><p>336 registrants, $260K pipeline.</p></button></div>
       </div>
-      <div class="payoff"><div><b class="num" id="payoff">$0.0M</b></div><span>in closed-won and active pipeline across these programs. HubSpot, Dec 21, 2026.</span><button class="btn small sun" id="replay" type="button">Replay the run</button></div>
     </div>
   </section>
 
@@ -687,7 +688,6 @@ footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
     dms: { tag: "Founder brand", title: "Founder-led outreach", what: "A 1,000+ recipient LinkedIn DM campaign from the founders' own accounts on Series A launch day, and personal post drafts for every partner, speaker and Jeff Epstein at CFO Exchange 2025.", stack: ["LinkedIn", "HubSpot", "Clay"], proof: "The CFO Exchange posts drove close to 150 registrations, per Priyam." }
   };
   var T = {
-    total: ["How I get to $1.3M", "HubSpot, Dec 21, 2026. De-duplicated by deal.", ["Closed-won, $440K: tour $330K, comparison pages $35K more, CFO Exchange $21K, webinars $54K", "Active pipeline, $854K: tour $344K, comparison pages $200K more, Finance Exchange $260K, CFO Exchange $50K"], "Matched on first conversion, first page seen or event registration. Deals without an amount are left out.", "wide"],
     join: ["Joined as a generalist", "Feb 2024. PMM Generalist, one of the first three marketing hires."],
     reviews: ["G2 and Capterra live", "Learned Capterra ads from zero and got a demo in under a month (Jun 2024). Worked the G2 review push alongside it."],
     tour: ["Clickable product tour", "Dec 2024. 789 contacts have first converted on the tour form since. $330K closed-won, $344K active.", null, null, "story"],
@@ -883,12 +883,7 @@ footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
     var rb = document.getElementById("runbox");
     rb.classList.remove("armed"); rb.classList.remove("play");
     void rb.offsetWidth; rb.classList.add("play");
-    var po = document.getElementById("payoff");
-    clearTimeout(runT); po.textContent = money(0);
-    runT = setTimeout(function () { countTo(po, 1.3, 1400, money); }, reduce ? 0 : (window.matchMedia("(max-width: 900px)").matches ? 2400 : 5800));
   }
-  document.getElementById("replay").addEventListener("click", startRun);
-  if (!io || reduce) { document.getElementById("payoff").textContent = "$1.3M"; }
 
   /* ---------- cursor drone ---------- */
   var cd = document.getElementById("cd"), hero = document.getElementById("hero");
