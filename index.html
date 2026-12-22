@@ -731,6 +731,11 @@ ul.box { padding-left: 40px; line-height: 1.8; }
 /* ---- monogram logo ---- */
 .logo { font-weight: 600; font-size: 19px; letter-spacing: -.015em; gap: 11px; }
 .logo i { font-style: normal; font-weight: 500; font-size: 19px; letter-spacing: .04em; line-height: 1.15; background: none; color: var(--ink); border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; padding: 0; box-shadow: none; }
+/* ---- team messages as a brick wall ---- */
+.bricks { display: block; column-count: 4; column-gap: 14px; overflow: visible; padding-bottom: 0; }
+.brick { width: 100%; margin: 0 0 14px; }
+@media (max-width: 1100px) { .bricks { column-count: 3; } }
+@media (max-width: 700px) { .bricks { column-count: 2; column-gap: 10px; } .brick { margin-bottom: 10px; } }
 </style>
 </head>
 <body>
@@ -898,17 +903,16 @@ ul.box { padding-left: 40px; line-height: 1.8; }
   <section class="praise" id="praise">
     <div class="wrap">
       <div class="sec-head"><h2>What my team says</h2><p>Real Slack messages. Click any brick to read it full size.</p></div>
-      <div class="arrows"><button type="button" data-go="-1" aria-label="Scroll left">&lsaquo;</button><button type="button" data-go="1" aria-label="Scroll right">&rsaquo;</button></div>
       <div class="bricks">
         <button class="brick" data-lb="assets/receipts/r-priyam-fundraise.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-priyam-fundraise.jpg" alt="Slack: Priyam Sodhiya on the fundraise launch, saying Arnab never said no"><span>Priyam Sodhiya on the Series A launch, Apr 2026</span></button>
-        <button class="brick" data-lb="assets/receipts/r-priyam-nov25.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-priyam-nov25.jpg" alt="Slack: Priyam Sodhiya on CFO Exchange 2025"><span>Priyam Sodhiya on CFO Exchange 2025, Nov 2025</span></button>
-        <button class="brick" data-lb="assets/receipts/r-sakshi-fe26.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-sakshi-fe26.jpg" alt="Slack: Sakshi thanking Arnab for driving registrations"><span>Sakshi on Finance Exchange 2026, Oct 2026</span></button>
-        <button class="brick" data-lb="assets/receipts/r-bluwave.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-bluwave.jpg" alt="Slack: Priyam Sodhiya on the BluWave deck"><span>The BluWave partner deck, Jun 2026</span></button>
-        <button class="brick" data-lb="assets/receipts/r-priyam-fe-site.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-priyam-fe-site.jpg" alt="Slack: Priyam Sodhiya on the Finance Exchange website"><span>The event website idea, Sep 2026</span></button>
-        <button class="brick" data-lb="assets/receipts/r-team-congrats.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-team-congrats.jpg" alt="Slack: teammates congratulating Arnab, with the CEO saying it has been amazing seeing him grow"><span>Congratulations thread, Jan 2025</span></button>
         <button class="brick" data-lb="assets/receipts/r-capterra.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-capterra.jpg" alt="Slack: Priyam Sodhiya on Capterra ads learned in under a month"><span>Capterra ads, live in under a month, Jun 2024</span></button>
-        <button class="brick" data-lb="assets/receipts/r-rajat-roi.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-rajat-roi.jpg" alt="Slack: Rajat Shringi saying this is amazing work"><span>The ROI calculator, Jul 2025</span></button>
+        <button class="brick" data-lb="assets/receipts/r-sakshi-fe26.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-sakshi-fe26.jpg" alt="Slack: Sakshi thanking Arnab for driving registrations"><span>Sakshi on Finance Exchange 2026, Oct 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-priyam-fe-site.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-priyam-fe-site.jpg" alt="Slack: Priyam Sodhiya on the Finance Exchange website"><span>The event website idea, Sep 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-bluwave.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-bluwave.jpg" alt="Slack: Priyam Sodhiya on the BluWave deck"><span>The BluWave partner deck, Jun 2026</span></button>
+        <button class="brick" data-lb="assets/receipts/r-priyam-nov25.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-priyam-nov25.jpg" alt="Slack: Priyam Sodhiya on CFO Exchange 2025"><span>Priyam Sodhiya on CFO Exchange 2025, Nov 2025</span></button>
+        <button class="brick" data-lb="assets/receipts/r-team-congrats.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-team-congrats.jpg" alt="Slack: teammates congratulating Arnab, with the CEO saying it has been amazing seeing him grow"><span>Congratulations thread, Jan 2025</span></button>
         <button class="brick" data-lb="assets/receipts/r-fire-truck.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-fire-truck.jpg" alt="Slack: Bhavik calling Arnab the fire truck that shows up just in time"><span>"The fire truck that shows up just in time", Oct 2024</span></button>
+        <button class="brick" data-lb="assets/receipts/r-rajat-roi.jpg"><img loading="lazy" decoding="async" src="assets/receipts/r-rajat-roi.jpg" alt="Slack: Rajat Shringi saying this is amazing work"><span>The ROI calculator, Jul 2025</span></button>
       </div>
     </div>
   </section>
@@ -1300,11 +1304,6 @@ ul.box { padding-left: 40px; line-height: 1.8; }
     var t = e.target.closest("[data-tab]"); if (!t || window.innerWidth > 820) return;
     var top = t.getBoundingClientRect().top;
     if (top < 70 || top > window.innerHeight * .55) t.scrollIntoView({ block: "start", behavior: "smooth" });
-  });
-  document.querySelector(".arrows").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-go]"); if (!b) return;
-    var row = document.querySelector(".bricks");
-    row.scrollBy({ left: Number(b.getAttribute("data-go")) * row.clientWidth * .8, behavior: "smooth" });
   });
 })();
 </script>
