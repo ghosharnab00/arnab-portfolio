@@ -709,6 +709,19 @@ ul.box { padding-left: 40px; line-height: 1.8; }
 @media (max-width: 620px) {
   .hero .role { font-size: 15.5px; line-height: 1.5; margin-top: 12px; }
 }
+/* ---- helpers install ---- */
+.get-it { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.get-it .gl { flex-basis: 100%; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); }
+.cmd { display: flex; align-items: center; gap: 10px; min-width: 0; background: var(--ink-soft); border-radius: 12px; padding: 7px 7px 7px 13px; }
+.cmd code { min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; }
+.cmd button { flex: none; font: 800 12px var(--font-body); border: 0; border-radius: 999px; padding: 6px 12px; background: var(--sun); color: var(--ink); cursor: pointer; }
+.get-it .gh { font-weight: 800; font-size: 14px; color: #fff; margin-left: 4px; }
+.need { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.need span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #c9c6e6; margin-right: 2px; }
+.need i { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1.5px solid #c9c6e6; color: #fff; }
+.need i + span { margin-left: 8px; }
+.need i.opt { border-style: dashed; }
+.need a { font-size: 12.5px; font-weight: 800; color: var(--sun); margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -866,7 +879,13 @@ ul.box { padding-left: 40px; line-height: 1.8; }
   <section class="sec" id="ai">
     <div class="wrap">
       <div class="kit">
-        <div class="kit-h"><h2>Borrow my AI helpers</h2><p>A free Claude plugin for a small company's first marketing jobs. <span class="soon">Coming soon</span></p></div>
+        <div class="kit-h"><h2>Borrow my AI helpers</h2><p>A free Claude plugin for a small company's first marketing jobs.</p></div>
+        <div class="get-it">
+          <span class="gl">Paste into Claude Code, one line at a time</span>
+          <div class="cmd"><code>/plugin marketplace add ghosharnab00/first-marketer-kit</code><button type="button" data-copy="/plugin marketplace add ghosharnab00/first-marketer-kit">Copy</button></div>
+          <div class="cmd"><code>/plugin install first-marketer-kit@first-marketer-kit</code><button type="button" data-copy="/plugin install first-marketer-kit@first-marketer-kit">Copy</button></div>
+          <a class="gh" href="https://github.com/ghosharnab00/first-marketer-kit" target="_blank" rel="noopener">See it on GitHub</a>
+        </div>
         <div class="helpers tabs">
           <button class="hi2 on" data-tab="homepage" aria-expanded="true"><b>Homepage check</b><span>Your website address</span></button>
           <div class="hpane on" data-pane="homepage"><p class="get">What a new visitor misses, three fixes and three headlines.</p><div class="mk home">
@@ -874,9 +893,9 @@ ul.box { padding-left: 40px; line-height: 1.8; }
   <div class="pg"><h5>The all-in-one platform for modern teams<sup>1</sup></h5><p>Streamline your workflows and unlock growth.</p><span class="fake">Get started<sup>3</sup></span><div class="sk"><u></u><u></u><u></u></div><em>no customer, number or quote here<sup>2</sup></em></div>
   <ol class="notes"><li><b>Who is it for?</b> Says what it is, not who buys it.</li><li><b>Why believe it?</b> No proof on the first screen.</li><li><b>What happens next?</b> "Get started" does not say with what.</li></ol>
   <div class="fix">Try: "Scheduling for clinics that lose money to no-shows"</div>
-</div><span class="ex">Example with a made-up company</span></div>
+</div><span class="ex">Example with a made-up company</span><div class="need"><span>You need</span><i>Claude Code</i></div></div>
           <button class="hi2" data-tab="case" aria-expanded="false"><b>Case study draft</b><span>A customer call transcript</span></button>
-          <div class="hpane" data-pane="case"><p class="get">A draft with real quotes, and every fact still to confirm.</p><div class="mk doc">
+          <div class="hpane" data-pane="case"><p class="get">A draft with real quotes, every fact still to confirm, and a founder post.</p><div class="mk doc">
   <span class="kk">Draft, not yet approved</span>
   <h5>How a 12-chair clinic filled its empty slots</h5>
   <p><b>Problem.</b> Reminders were sent by hand, when someone had time.</p>
@@ -884,22 +903,22 @@ ul.box { padding-left: 40px; line-height: 1.8; }
   <blockquote>"I stopped spending my mornings on the phone."<cite>Practice manager, from the call</cite></blockquote>
   <p><b>Result.</b> No-shows fell from <mark>[ask customer: rate before]</mark> to <mark>[ask customer: rate now]</mark>.</p>
   <div class="fix">2 claims to approve, 3 questions to ask</div>
-</div><span class="ex">Example with a made-up company</span></div>
-          <button class="hi2" data-tab="clips" aria-expanded="false"><b>Clips and posts</b><span>A webinar transcript</span></button>
-          <div class="hpane" data-pane="clips"><p class="get">The moments worth cutting, with hooks and posts.</p><div class="mk clip">
+</div><span class="ex">Example with a made-up company</span><div class="need"><span>You need</span><i>Claude Code</i><i>Call transcript or notes</i><span>Optional</span><i class="opt">CRM</i><i class="opt">Slack</i><i class="opt">Gmail</i></div></div>
+          <button class="hi2" data-tab="clips" aria-expanded="false"><b>Clips and posts</b><span>A webinar recording or transcript</span></button>
+          <div class="hpane" data-pane="clips"><p class="get">Question-and-answer clips with subtitles, and a post for each.</p><div class="mk clip">
   <div class="tl"><u style="left:11%;width:7%"></u><u style="left:42%;width:9%"></u><u style="left:73%;width:6%"></u></div>
   <div class="ends"><span>00:00</span><span>52:10</span></div>
   <div class="cut"><b>05:48 to 06:35</b><span>"Your reminder is the problem"</span></div>
   <div class="cut"><b>22:02 to 22:58</b><span>"We stopped calling patients"</span></div>
   <div class="cut"><b>38:14 to 38:52</b><span>"Measure empty chairs, not bookings"</span></div>
   <div class="fix">Each with a caption, a LinkedIn post and the exact lines</div>
-</div><span class="ex">Example with a made-up company</span></div>
+</div><span class="ex">Example with a made-up company</span><div class="need"><span>You need</span><i>Claude Code</i><i>For video: ffmpeg, whisper.cpp, Python</i><a href="https://github.com/ghosharnab00/first-marketer-kit#what-you-need" target="_blank" rel="noopener">Setup steps</a></div></div>
           <button class="hi2" data-tab="calendar" aria-expanded="false"><b>Founder post calendar</b><span>Sales call notes</span></button>
           <div class="hpane" data-pane="calendar"><p class="get">30 days of posts built on what buyers really ask.</p><div class="mk cal">
   <div class="grid4"><i></i><em>Mon</em><em>Wed</em><em>Fri</em><b>Week 1</b><span class="q">Question</span><span class="o">Obj.</span><span class="l">Lesson</span><b>Week 2</b><span class="o">Obj.</span><span class="q">Question</span><span class="p">Opinion</span><b>Week 3</b><span class="l">Lesson</span><span class="q">Question</span><span class="o">Obj.</span><b>Week 4</b><span class="q">Question</span><span class="p">Opinion</span><span class="l">Lesson</span></div>
   <div class="post"><b>Week 1, Monday</b>"The first thing every clinic owner asks us is not about price."</div>
   <div class="fix">12 posts, the first 3 drafted. No prospect is named.</div>
-</div><span class="ex">Example with a made-up company</span></div>
+</div><span class="ex">Example with a made-up company</span><div class="need"><span>You need</span><i>Claude Code</i><i>Notes from 3+ calls is best</i><span>Optional</span><i class="opt">CRM</i><i class="opt">Slack</i><i class="opt">Gmail</i></div></div>
         </div>
       </div>
     </div>
@@ -1319,5 +1338,15 @@ ul.box { padding-left: 40px; line-height: 1.8; }
 })();
 </script>
 
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.getAttribute('data-copy');
+    function pick() { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selected'; }
+    if (!navigator.clipboard) return pick();
+    navigator.clipboard.writeText(text).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, pick);
+  });
+});
+</script>
 </body>
 </html>
