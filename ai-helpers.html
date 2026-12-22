@@ -90,7 +90,7 @@ section { scroll-margin-top: 76px; }
 .card ul { list-style: none; margin: 14px 0; padding: 14px 0 0; border-top: 1px solid var(--lilac); text-align: left; font-size: 14px; }
 .card li { position: relative; padding-left: 17px; margin-bottom: 7px; }
 .card li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.team .card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+.team .card { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
 .card .give, .card .get { text-align: left; font-size: 14px; }
 .card .give { background: var(--paper); border-radius: 12px; padding: 12px 14px; margin-top: 16px; }
 .card .give p { font-weight: 700; }
@@ -107,6 +107,10 @@ small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em
 .step ol { list-style: decimal; text-align: left; color: var(--muted); font-size: 14.5px; margin: 0; padding-left: 20px; }
 .step ol li { margin-bottom: 8px; }
 .step ol b { color: var(--ink); }
+.sub.note { margin: 22px auto 0; font-size: 14px; }
+.top + .wrap > .h2:first-child { margin-top: 64px; }
+#install > .h2 { margin-top: 80px; }
+@media (max-width: 620px) { .top + .wrap > .h2:first-child { margin-top: 40px; } #install > .h2 { margin-top: 52px; } }
 .cmd a { flex: none; font: 800 12px var(--font-body); border-radius: 999px; padding: 6px 12px; background: var(--sun); color: var(--ink); text-decoration: none; }
 .cmd button { flex: none; font: 800 12px var(--font-body); border: 0; border-radius: 999px; padding: 6px 12px; background: var(--sun); color: var(--ink); cursor: pointer; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -188,41 +192,33 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weig
 <div class="top"><div class="wrap">
   <span class="badge">Free Claude plugin &middot; Open source</span>
   <h1>Only one marketer? <span>Borrow my AI helpers.</span></h1>
-  <p>Four helpers for a small company's first marketing jobs. They draft, you send. Missing numbers and quotes are marked for you to check, never made up.</p>
+  <p>Four helpers for your first marketing jobs. They draft, you send.</p>
   <div class="acts"><a class="btn sun" href="#install">Install it free</a><a class="btn line" href="https://github.com/ghosharnab00/first-marketer-kit" target="_blank" rel="noopener">View on GitHub</a></div>
 </div></div>
 <div class="wrap">
-<span class="kick">Meet the helpers</span>
 <h2 class="h2">Four helpers. One plugin.</h2>
-<p class="sub">One download gets you all four. Each starts from something you give it, and asks if you forget. The last three also ask up to three questions about your product.</p>
-<div class="team"><article class="card" id="homepage-check"><span class="ava g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 9h6M7.5 12h4"/></svg></span><h3>Homepage check</h3><p class="line">Reads your homepage like a first-time visitor</p>
-  <div class="give"><small>You give</small><p>Your website address, or your homepage text pasted in</p><p class="say">&ldquo;Check yourcompany.com&rdquo;</p><p class="con">No connectors needed</p></div>
-  <div class="get"><small>You get</small><ul><li>What a first-time visitor misses, quoting your page</li><li>Three fixes, each with a new line</li><li>Three headlines, one for each kind of buyer</li></ul></div></article><article class="card" id="case-study-draft"><span class="ava g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><h3>Case study draft</h3><p class="line">Turns a customer&#x27;s calls into a story</p>
-  <div class="give"><small>You give</small><p>One customer&#x27;s call transcripts across the buying journey: first call, demo, evaluation, onboarding and after go-live</p><p class="say">&ldquo;Draft a case study from these calls&rdquo;</p><p class="con">Missing a stage? It tells you, and marks the gap. Or connect your CRM or call recorder and name the customer</p></div>
-  <div class="get"><small>You get</small><ul><li>First, a timeline of the calls, the story and the gaps</li><li>A draft of 800 to 950 words with real quotes</li><li>A founder post, and a list of claims to approve</li></ul></div></article><article class="card" id="clips-and-posts"><span class="ava g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/></svg></span><h3>Clips and posts</h3><p class="line">Cuts a webinar into short answers</p>
-  <div class="give"><small>You give</small><p>A webinar, podcast or talk transcript with timestamps</p><p class="say">&ldquo;Find the clips in this webinar&rdquo;</p><p class="con">For finished video files, see <a href="#video">video tools</a></p></div>
-  <div class="get"><small>You get</small><ul><li>8 to 10 moments, with time and speaker</li><li>An opening question for each</li><li>A LinkedIn post for each</li></ul></div></article><article class="card" id="founder-post-calendar"><span class="ava g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span><h3>Founder post calendar</h3><p class="line">Plans a founder&#x27;s month on LinkedIn</p>
-  <div class="give"><small>You give</small><p>Notes or transcripts from sales calls, ideally 3 or more</p><p class="say">&ldquo;Plan a month of founder posts from these calls&rdquo;</p><p class="con">No notes? Connect your CRM, call recorder, Slack or Gmail</p></div>
-  <div class="get"><small>You get</small><ul><li>What buyers keep asking, with how often</li><li>12 posts: Monday, Wednesday and Friday for four weeks</li><li>The first three written in full</li></ul></div></article></div>
+<div class="team"><article class="card" id="homepage-check"><span class="ava g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 9h6M7.5 12h4"/></svg></span><h3>Homepage check</h3>
+  <div class="give"><small>You give</small><p>Your website address</p></div>
+  <div class="get"><small>You get</small><ul><li>Three fixes and three new headlines</li></ul></div></article><article class="card" id="case-study-draft"><span class="ava g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><h3>Case study draft</h3>
+  <div class="give"><small>You give</small><p>One customer&#x27;s calls, first sales call to after go-live</p></div>
+  <div class="get"><small>You get</small><ul><li>A case study draft and a founder post</li></ul></div></article><article class="card" id="clips-and-posts"><span class="ava g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/></svg></span><h3>Clips and posts</h3>
+  <div class="give"><small>You give</small><p>A webinar transcript with timestamps</p></div>
+  <div class="get"><small>You get</small><ul><li>The best 8 to 10 moments, each with a post</li></ul></div></article><article class="card" id="founder-post-calendar"><span class="ava g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span><h3>Founder post calendar</h3>
+  <div class="give"><small>You give</small><p>Sales call notes, ideally 3 or more</p></div>
+  <div class="get"><small>You get</small><ul><li>A month of founder posts</li></ul></div></article></div>
 <section id="install">
-<span class="kick">Get started</span>
 <h2 class="h2">Up and running in 3 steps</h2>
-<p class="sub">Free on any Claude plan. No terminal needed.</p>
+<p class="sub">Free on any Claude plan.</p>
 <div class="steps">
-  <div class="step"><em>1</em><h3>Download the kit</h3><p>One small file, all four helpers. Keep it zipped. If your browser unzips it, download it in Chrome.</p><div class="cmd"><code>first-marketer-kit.zip</code><a href="first-marketer-kit.zip" download>Download</a></div></div>
-  <div class="step"><em>2</em><h3>Upload it to Claude</h3><ol><li>In Settings, then Capabilities, turn on <b>Code execution and file creation</b>.</li><li>Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a>.</li><li>Click <b>Add</b>, then <b>Upload plugin</b>.</li><li>Pick the zip file and click <b>Upload</b>.</li></ol></div>
-  <div class="step"><em>3</em><h3>Run a helper</h3><p>Start a new chat, type <code>/</code> and pick one. Then paste or attach what it needs.</p></div>
+  <div class="step"><em>1</em><h3>Download the kit</h3><p>Use Chrome. Safari unzips the file.</p><div class="cmd"><code>first-marketer-kit.zip</code><a href="first-marketer-kit.zip" download>Download</a></div></div>
+  <div class="step"><em>2</em><h3>Upload it to Claude</h3><ol><li>In Settings, Capabilities, turn on <b>Code execution and file creation</b>.</li><li>Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a>, then <b>Add</b>, <b>Upload plugin</b>.</li><li>Pick the zip file.</li></ol></div>
+  <div class="step"><em>3</em><h3>Run a helper</h3><p>In a new chat, type <code>/</code> and pick one.</p></div>
 </div>
+<p class="sub note">No server. Nothing is collected, and nothing is posted for you.</p>
 </section>
-<div class="facts">
-  <div><h3>Adding a connector</h3><p>Optional. Turn it on at <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>, then start a new chat.</p></div>
-  <div id="video"><h3>Video tools for clips</h3><p>Cutting video needs Claude Code on your computer, signed in to the same account, plus your recording. On a Mac, run:</p><div class="cmd"><code>brew install ffmpeg whisper-cpp</code><button type="button" data-copy="brew install ffmpeg whisper-cpp">Copy</button></div><p>Also download a speech model such as <code>ggml-small.en.bin</code> from <a href="https://huggingface.co/ggerganov/whisper.cpp" target="_blank" rel="noopener">whisper.cpp on Hugging Face</a>, and have Python with Pillow and numpy.</p></div>
-  <div><h3>Your data</h3><p>The plugin has no server and collects nothing. Your drafts stay with you, and connectors are only read.</p><p>The clip cutter runs on your own computer.</p></div>
-</div>
 <div class="bye">
   <img src="assets/photos/arnab-portrait.jpg" alt="Arnab Ghosh" loading="lazy">
   <h2>Still need a human?</h2>
-  <p>The helpers write the first draft. I'm happy to think through the rest with you.</p>
   <a class="btn sun" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="noopener">Say hi on LinkedIn</a>
 </div>
 </div>
