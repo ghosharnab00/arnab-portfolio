@@ -673,6 +673,26 @@ ul.box { padding-left: 40px; line-height: 1.8; }
 /* ---- lighter type ---- */
 .qc .qt, .qc.on .qt, .tcard h3, .phead h3, .offc b, .before b { font-weight: 600; }
 .nav ul a { font-weight: 500; }
+/* ---- whitespace: one gap between sections, one between a heading and its content ---- */
+:root { --gap-sec: 88px; --gap-head: 34px; }
+@media (max-width: 620px) { :root { --gap-sec: 56px; --gap-head: 22px; } }
+.hero { padding: 44px 0 48px; }
+.hero .stickers { margin-bottom: 24px; }
+.hero .role { margin-top: 26px; }
+.hero .heroact { margin-top: 30px; gap: 24px; }
+.sec { padding: var(--gap-sec) 0 0; }
+.sec-head, .sec-head.row { margin-bottom: var(--gap-head); }
+@media (min-width: 901px) { .run { margin: -50px 0 -78px; } }
+.praise { margin-top: var(--gap-sec); padding: calc(var(--gap-sec) - 20px) 0; }
+.close { padding: var(--gap-sec) 0 48px; }
+.close .offc + .offc { margin-top: 4px; }
+.before { margin-top: 26px; }
+@media (max-width: 620px) {
+  .hero { padding: 24px 0 30px; }
+  .hero .stickers { margin-bottom: 18px; }
+  .hero .role { margin-top: 16px; }
+  .hero .heroact { margin-top: 22px; gap: 18px; }
+}
 </style>
 </head>
 <body>

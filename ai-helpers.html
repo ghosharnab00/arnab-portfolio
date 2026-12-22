@@ -115,6 +115,34 @@ small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em
 footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weight: 700; }
 @media (max-width: 1000px) { .team { grid-template-columns: 1fr 1fr; } .steps, .facts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .top { padding: 32px 0 28px; } .team { grid-template-columns: minmax(0, 1fr); } .chat { padding: 14px 12px; } .chat .you { max-width: 92%; } .kick { margin-top: 44px; } }
+/* ---- whitespace ---- */
+:root { --gap-sec: 96px; }
+.top { padding: 76px 0 72px; }
+.top h1 { margin: 22px auto; }
+.acts { margin: 34px 0 0; }
+.kick { margin-top: var(--gap-sec); }
+.h2 { margin: 10px 0 12px; }
+.h2 + .team { margin-top: 40px; }
+.sub { margin-bottom: 40px; }
+.team, .steps { gap: 22px; }
+.card { padding: 30px 22px 22px; }
+.card .ava { margin-bottom: 20px; }
+.card ul { margin: 20px 0; padding-top: 20px; }
+.card li { margin-bottom: 10px; }
+.need { padding: 14px 16px; }
+.step { padding: 30px 24px; }
+.step h3 { margin: 18px 0 10px; }
+.facts { gap: 40px; margin-top: 64px; }
+.facts > div { padding-top: 18px; }
+.bye { margin-top: var(--gap-sec); padding: 60px 24px; }
+@media (max-width: 620px) {
+  :root { --gap-sec: 60px; }
+  .top { padding: 44px 0 44px; }
+  .h2 + .team { margin-top: 28px; }
+  .sub { margin-bottom: 28px; }
+  .facts { gap: 30px; margin-top: 44px; }
+  .bye { padding: 44px 18px; }
+}
 </style>
 </head>
 <body id="top">
