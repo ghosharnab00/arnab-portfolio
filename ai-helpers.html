@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d4afe'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Layout idea: loud sticker hero, ribbon, animated road timeline (vertical on phones), eight project cards that open a visual-first story card (a bottom sheet on phones), flow cards for AI, a brick wall of praise, one closing collage. */
@@ -71,20 +71,15 @@ section { scroll-margin-top: 76px; }
 .top h1 { font-size: clamp(34px, 5.4vw, 60px); font-weight: 800; max-width: 17ch; margin: 16px auto; }
 .top h1 span { color: var(--sun); display: inline-block; }
 .top p { color: var(--lilac); font-size: 18px; max-width: 54ch; margin: 0 auto; }
-.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0 36px; }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0 8px; }
 .btn.line { background: transparent; color: #fff; border-color: var(--lilac); }
 .top .btn:hover { box-shadow: 4px 4px 0 var(--accent); }
-.chat { max-width: 620px; margin: 0 auto; text-align: left; background: var(--ink-soft); border: 1.5px solid #4a4683; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-.chat .you { align-self: flex-end; max-width: 80%; color: #fff; font-size: 15px; font-weight: 700; border: 2px solid var(--sun); border-radius: 16px; padding: 11px 15px; margin: 0; }
-.msg { display: flex; gap: 12px; align-items: center; }
-.msg p { margin: 0; background: #3a3670; border-radius: 16px; padding: 9px 15px; font-size: 14.5px; color: #fff; }
-.msg b { display: block; font-size: 12.5px; }
 .ava { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--g); color: var(--on); border: 2px solid var(--ink); }
 .ava svg { width: 24px; height: 24px; }
 .g1 { --g: var(--sun); --on: var(--ink); } .g2 { --g: var(--mint); --on: var(--ink); } .g3 { --g: var(--accent); --on: #fff; } .g4 { --g: var(--lilac); --on: var(--ink); }
-.cap { display: block; margin-top: 10px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--lilac); }
 .kick { display: block; text-align: center; margin-top: 62px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .h2 { text-align: center; font-size: clamp(28px, 3.8vw, 44px); font-weight: 800; margin: 6px 0 8px; }
+.h2 + .team { margin-top: 24px; }
 .sub { text-align: center; color: var(--muted); max-width: 52ch; margin: 0 auto 26px; }
 .team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--ink); border-radius: 20px; padding: 22px 18px 18px; text-align: center; min-width: 0; }
@@ -142,16 +137,10 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weig
   <h1>Only one marketer? <span>Borrow my AI helpers.</span></h1>
   <p>Four helpers for a small company's first marketing jobs. They draft, you send. Missing numbers and quotes are marked for you to check, never made up.</p>
   <div class="acts"><a class="btn sun" href="#install">Install it free</a><a class="btn line" href="https://github.com/ghosharnab00/first-marketer-kit" target="_blank" rel="noopener">View on GitHub</a></div>
-  <div class="chat">
-    <p class="you">Customers love us, but we can't show it. Where do we start?</p>
-    <div class="msg"><span class="ava g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 9h6M7.5 12h4"/></svg></span><p><b>Homepage check</b>Give me your website address. I&#x27;ll show what a new visitor misses.</p></div><div class="msg"><span class="ava g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><p><b>Case study draft</b>Give me a customer call. I&#x27;ll draft the story and mark what to confirm.</p></div><div class="msg"><span class="ava g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/></svg></span><p><b>Clips and posts</b>Give me a webinar recording. I&#x27;ll cut the best answers into clips.</p></div><div class="msg"><span class="ava g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span><p><b>Founder post calendar</b>Give me your sales call notes. I&#x27;ll plan the founder&#x27;s month.</p></div>
-  </div>
-  <span class="cap">Example chat</span>
 </div></div>
 <div class="wrap">
 <span class="kick">Meet the helpers</span>
 <h2 class="h2">Four helpers. One plugin.</h2>
-<p class="sub">Each drafts, you send. Missing numbers and quotes are marked for you to check, never made up.</p>
 <div class="team"><article class="card" id="homepage-check"><span class="ava g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 9h6M7.5 12h4"/></svg></span><h3>Homepage check</h3><p class="line">Reads your homepage like a first-time visitor</p>
   <ul><li>What it is, who it is for, why believe it, what next</li><li>Three fixes, each with a new line</li><li>Three headlines</li></ul>
   <div class="need"><small>You need</small><p>Your website address</p><p class="con">No connectors</p></div></article><article class="card" id="case-study-draft"><span class="ava g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><h3>Case study draft</h3><p class="line">Turns a customer call into a story</p>
