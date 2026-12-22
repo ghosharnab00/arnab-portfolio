@@ -658,6 +658,51 @@ ul.box { padding-left: 40px; line-height: 1.8; }
   .colh { font-size: 15px; padding: 8px 14px; }
   .colh.in { display: block; align-self: flex-start; margin: 2px 0 0; }
 }
+
+/* ---- phone layout ---- */
+.nw { white-space: nowrap; }
+@media (max-width: 820px) {
+  .qc::after { content: "+"; margin-left: auto; padding-left: 12px; font: 700 22px/1 var(--font-body); }
+  .qc.on::after { content: "\2212"; }
+}
+@media (max-width: 620px) {
+  .hero { padding: 14px 0 12px; }
+  .hero .grid { position: relative; display: block; }
+  .hero .photo-wrap { position: absolute; top: 0; right: 0; width: 86px; max-width: 86px; margin: 0; padding: 0; }
+  .hero .photo { aspect-ratio: 1; border-radius: 22px 22px 22px 6px; border-width: 2px; box-shadow: 4px 4px 0 var(--ink); }
+  .hero .float { display: none; }
+  .hero .stickers { margin: 0 0 16px; padding-right: 100px; min-height: 32px; }
+  .hero .sticker.s1 { font-size: 11.5px; padding: 5px 10px; }
+  .hero .sticker.s2 { display: none; }
+  .hero h1 .hi { font-size: 17px; margin-bottom: 24px; }
+  .hero .role { font-size: 15px; line-height: 1.35; margin-top: 10px; }
+  .heroact { margin-top: 14px; gap: 14px; }
+  .total b { font-size: 30px; }
+  .heroact .ctas { gap: 10px 18px; }
+  .ribbon { margin-top: 0; }
+
+  .sec { padding-top: 26px; }
+
+  .run { gap: 6px; padding-left: 30px; }
+  .run .tcard { display: grid; grid-template-columns: 70px minmax(0, 1fr); column-gap: 8px; align-items: center; padding: 6px 10px 6px 8px; border-radius: 14px; }
+  .run .tcard .d { grid-column: 1; grid-row: 1 / span 2; justify-self: start; font-size: 9px; letter-spacing: .03em; padding: 2px 6px; white-space: nowrap; }
+  .run .tcard h3 { grid-column: 2; font-size: 14px; margin: 0; }
+  .run .tcard p { grid-column: 2; font-size: 11.5px; line-height: 1.25; }
+
+  .split .qc { min-height: 44px; padding-block: 6px; }
+  .split .gl { margin: 10px 0 2px; }
+  .split .wall { height: 190px; min-height: 190px; }
+  .split .wall.three, .split .wall.six { height: auto; min-height: 0; }
+  .split .got .hi-btn { padding: 8px 14px; }
+
+  .helpers .hpane { zoom: .86; }
+
+  .praise { padding: 22px 0 16px; }
+  .praise .arrows { display: none; }
+
+  .close { padding: 22px 0; }
+  .close .polas { order: 2; }
+}
 </style>
 </head>
 <body>
@@ -708,7 +753,7 @@ ul.box { padding-left: 40px; line-height: 1.8; }
         <div>
           <div class="stickers"><span class="sticker s1">One of the first 3 marketers at Zenskar</span><span class="sticker s2">Kolkata, <span id="clock" class="num">now</span></span></div>
           <h1><span class="hi">Hi, I'm Arnab.</span><span class="ln"><span>Built a <mark>great</mark> product?</span></span><span class="ln"><span>Let's get it on the <mark class="mk2">road</mark>.</span></span></h1>
-          <p class="role">Senior PMM and GTM Generalist, AI-Native B2B SaaS</p>
+          <p class="role">Senior PMM and GTM Generalist, <span class="nw">AI-Native</span> B2B SaaS</p>
           <div class="heroact"><div class="total"><b class="num" id="total">$0.0M</b><span>closed-won and<br>active pipeline</span></div><div class="ctas"><a class="btn accent" href="#work">Pick your problem</a><a class="tlink" href="#run">Watch the run <span aria-hidden="true">&darr;</span></a></div></div>
         </div>
         <div class="photo-wrap">
@@ -1247,6 +1292,14 @@ ul.box { padding-left: 40px; line-height: 1.8; }
       Array.prototype.forEach.call(box.querySelectorAll("[data-pane]"), function (p) { p.classList.toggle("on", p.getAttribute("data-pane") === k); });
     });
   });
+  var split = document.querySelector(".split"), narrow = window.matchMedia("(max-width: 820px)"), wasOn = false;
+  function closeAll() {
+    Array.prototype.forEach.call(split.querySelectorAll(".qc, .pp"), function (x) { x.classList.remove("on"); if (x.hasAttribute("aria-expanded")) x.setAttribute("aria-expanded", "false"); });
+  }
+  if (narrow.matches) closeAll();
+  narrow.addEventListener("change", function () { if (narrow.matches) closeAll(); else if (!split.querySelector(".qc.on")) split.querySelector(".qc").click(); });
+  split.addEventListener("click", function (e) { var q = e.target.closest(".qc"); wasOn = !!q && q.classList.contains("on"); }, true);
+  split.addEventListener("click", function (e) { if (narrow.matches && wasOn && e.target.closest(".qc")) { wasOn = false; closeAll(); e.stopImmediatePropagation(); } });
   document.querySelector(".split").addEventListener("click", function (e) {
     var t = e.target.closest("[data-tab]"); if (!t || window.innerWidth > 820) return;
     var top = t.getBoundingClientRect().top;
