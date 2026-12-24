@@ -5,11 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Borrow my AI helpers | Arnab Ghosh</title>
 <meta name="description" content="A free Claude plugin with four helpers for a small company's first marketing jobs: homepage check, case study draft, clips and posts, founder post calendar.">
+<link rel="canonical" href="https://arnabghosh.work/ai-helpers.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Arnab Ghosh">
+<meta property="og:site_name" content="Arnab Ghosh">
+<meta property="og:url" content="https://arnabghosh.work/ai-helpers.html">
 <meta property="og:title" content="Borrow my AI helpers">
 <meta property="og:description" content="A free Claude plugin with four helpers for a small company's first marketing jobs: homepage check, case study draft, clips and posts, founder post calendar.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/photos/arnab-portrait.jpg">
+<meta property="og:image" content="https://arnabghosh.work/assets/photos/arnab-portrait.jpg">
+<meta property="og:image:alt" content="Portrait of Arnab Ghosh">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Borrow my AI helpers">
+<meta name="twitter:image" content="https://arnabghosh.work/assets/photos/arnab-portrait.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://arnabghosh.work/ai-helpers.html#page",
+   "url": "https://arnabghosh.work/ai-helpers.html",
+   "name": "Borrow my AI helpers | Arnab Ghosh",
+   "description": "A free Claude plugin with four helpers for a small company's first marketing jobs: homepage check, case study draft, clips and posts, founder post calendar.",
+   "isPartOf": {
+    "@id": "https://arnabghosh.work/#website"
+   },
+   "author": {
+    "@id": "https://arnabghosh.work/#arnab-ghosh"
+   },
+   "inLanguage": "en",
+   "dateModified": "2026-12-24"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://arnabghosh.work/#arnab-ghosh",
+   "name": "Arnab Ghosh",
+   "url": "https://arnabghosh.work/"
+  }
+ ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='8'%20fill='%2314122b'/%3E%3Cg%20fill='none'%20stroke='%23fff'%20stroke-width='3.6'%3E%3Cpath%20d='M10%2045%20L20%2019%20L30%2045%20M14%2037%20H26'/%3E%3Cpath%20d='M53.5%2024%20C51%2020.5%2048.5%2019.2%2045.5%2019.2%20C39%2019.2%2035.5%2025%2035.5%2032%20C35.5%2039%2039%2044.8%2045.5%2044.8%20C49.5%2044.8%2052.5%2043.5%2054%2041.5%20V33.5%20H45.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,16 +138,13 @@ section { scroll-margin-top: 76px; }
 .need { margin-top: auto; text-align: left; background: var(--paper); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; }
 .need .con { font-weight: 500; color: var(--muted); margin-top: 4px; font-size: 13px; }
 small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.step .btn { margin-top: 12px; }
 .cmd { display: flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 12px; padding: 8px 8px 8px 13px; margin-top: 6px; text-align: left; }
 .cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
-.step ol { list-style: decimal; text-align: left; color: var(--muted); font-size: 14.5px; margin: 0; padding-left: 20px; }
-.step ol li { margin-bottom: 8px; }
-.step ol b { color: var(--ink); }
 .sub.note { margin: 22px auto 0; font-size: 14px; }
 .top + .wrap > .h2:first-child { margin-top: 64px; }
 #install > .h2 { margin-top: 80px; }
 @media (max-width: 620px) { .top + .wrap > .h2:first-child { margin-top: 40px; } #install > .h2 { margin-top: 52px; } }
-.cmd a { flex: none; font: 800 12px var(--font-body); border-radius: 999px; padding: 6px 12px; background: var(--sun); color: var(--ink); text-decoration: none; }
 .cmd button { flex: none; font: 800 12px var(--font-body); border: 0; border-radius: 999px; padding: 6px 12px; background: var(--sun); color: var(--ink); cursor: pointer; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .step { background: var(--card); border: 2px solid var(--ink); border-radius: 20px; padding: 22px 20px; min-width: 0; text-align: center; }
@@ -185,7 +218,7 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weig
       <li><a href="index.html#praise">What others say</a></li>
       <li><a href="index.html#about">Off the clock</a></li>
     </ul>
-    <a class="btn solid small" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="noopener">Say hi<span class="onli"> on LinkedIn</span></a>
+    <a class="btn solid small" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="me noopener">Say hi<span class="onli"> on LinkedIn</span></a>
   </div>
 </header>
 <main>
@@ -210,8 +243,8 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weig
 <h2 class="h2">Up and running in 3 steps</h2>
 <p class="sub">Free on any Claude plan.</p>
 <div class="steps">
-  <div class="step"><em>1</em><h3>Download the kit</h3><p>Use Chrome. Safari unzips the file.</p><div class="cmd"><code>first-marketer-kit.zip</code><a href="first-marketer-kit.zip" download>Download</a></div></div>
-  <div class="step"><em>2</em><h3>Upload it to Claude</h3><ol><li>In Settings, Capabilities, turn on <b>Code execution and file creation</b>.</li><li>Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a>, then <b>Add</b>, <b>Upload plugin</b>.</li><li>Pick the zip file.</li></ol></div>
+  <div class="step"><em>1</em><h3>Open it in Claude</h3><p>It is listed in Claude&#x27;s plugin directory.</p><p><a class="btn sun small" href="https://claude.ai/customize/plugins/id/240184fa-5fbd-40bf-9df1-07e89526aa49%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener">Add to Claude</a></p></div>
+  <div class="step"><em>2</em><h3>Click Add</h3><p>Code execution needs to be on, under Settings, Capabilities.</p></div>
   <div class="step"><em>3</em><h3>Run a helper</h3><p>In a new chat, type <code>/</code> and pick one.</p></div>
 </div>
 <p class="sub note">No server. Nothing is collected, and nothing is posted for you.</p>
@@ -219,7 +252,7 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weig
 <div class="bye">
   <img src="assets/photos/arnab-portrait.jpg" alt="Arnab Ghosh" loading="lazy">
   <h2>Still need a human?</h2>
-  <a class="btn sun" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="noopener">Say hi on LinkedIn</a>
+  <a class="btn sun" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="me noopener">Say hi on LinkedIn</a>
 </div>
 </div>
 </main>
