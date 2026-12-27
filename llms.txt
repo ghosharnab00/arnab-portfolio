@@ -6,6 +6,7 @@
 - [Portfolio](https://arnabghosh.work/): projects, results and the work behind them, with how each number was counted
 - [LinkedIn](https://www.linkedin.com/in/iamarnabghosh/): career history and recommendations
 - [AI helpers](https://arnabghosh.work/ai-helpers.html): a free Claude plugin with four helpers for a small company's first marketing jobs
+- [Gmail Read Tracker](https://arnabghosh.work/gmail-tracker.html): free, open-source, self-hosted Gmail read-receipt and link-click tracker (Chrome MV3 + Cloudflare Worker, zero Gmail OAuth) — [source on GitHub](https://github.com/ghosharnab00/personal-gmail-tracker)
 
 ## Work at Zenskar
 - Webinar program: 9 tracked webinars, 1,925 registrations, three with CPE credit
