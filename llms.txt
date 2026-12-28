@@ -7,6 +7,7 @@
 - [LinkedIn](https://www.linkedin.com/in/iamarnabghosh/): career history and recommendations
 - [AI helpers](https://arnabghosh.work/ai-helpers.html): a free Claude plugin with four helpers for a small company's first marketing jobs
 - [Gmail Read Tracker](https://arnabghosh.work/gmail-tracker/): free, open-source, self-hosted Gmail read-receipt and link-click tracker (Chrome MV3 + Cloudflare Worker, zero Gmail OAuth) — [source on GitHub](https://github.com/ghosharnab00/personal-gmail-tracker)
+- [Truth Engine](https://arnabghosh.work/truth-engine/): open-source Python engine that keeps sales battlecards and comparison pages true (two-source evidence gate, win/loss mining, stale-line audit) — [source on GitHub](https://github.com/ghosharnab00/truth-engine)
 
 ## Work at Zenskar
 - Webinar program: 9 tracked webinars, 1,925 registrations, three with CPE credit
