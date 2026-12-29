@@ -148,6 +148,12 @@ section { scroll-margin-top: 110px; }
 body.hide-notes .note { display: none; }
 
 /* nav */
+.hellobar { background: var(--ink); color: #fff; font-size: 14px; }
+.hellobar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding-top: 9px; padding-bottom: 9px; text-align: center; }
+.hellobar a { background: var(--sun); color: var(--ink); font-weight: 800; text-decoration: none; white-space: nowrap; border-radius: 999px; padding: 3px 14px; }
+.hellobar .wrap { animation: hellobounce 3s 1s infinite; }
+@keyframes hellobounce { 0%, 60%, 100% { transform: translateY(0); } 68% { transform: translateY(-7px); } 76% { transform: translateY(0); } 84% { transform: translateY(-3px); } 92% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .hellobar .wrap { animation: none; } }
 .nav { background: rgba(246,245,251,.94); backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink); position: sticky; top: 0; z-index: 50; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
 .logo { font-family: var(--font-display); font-weight: 800; font-size: 21px; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
@@ -871,6 +877,12 @@ ul.box { padding-left: 40px; line-height: 1.8; }
 </div>
 
 
+<aside class="hellobar" aria-label="New release">
+  <div class="wrap">
+    <span><b>New:</b> Claude Switch, a free menu bar button to move between your Claude accounts.</span>
+    <a href="https://github.com/ghosharnab00/claude-switch" target="_blank" rel="noopener">Get it on GitHub &rarr;</a>
+  </div>
+</aside>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><i>AG</i> Arnab Ghosh</a>
