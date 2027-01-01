@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='8'%20fill='%2314122b'/%3E%3Cg%20fill='none'%20stroke='%23fff'%20stroke-width='3.6'%3E%3Cpath%20d='M10%2045%20L20%2019%20L30%2045%20M14%2037%20H26'/%3E%3Cpath%20d='M53.5%2024%20C51%2020.5%2048.5%2019.2%2045.5%2019.2%20C39%2019.2%2035.5%2025%2035.5%2032%20C35.5%2039%2039%2044.8%2045.5%2044.8%20C49.5%2044.8%2052.5%2043.5%2054%2041.5%20V33.5%20H45.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #14122B;
@@ -51,21 +51,7 @@ p { margin: 0; }
 img { max-width: 100%; display: block; }
 .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
 
-.nav { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 2px solid var(--ink); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 18px; white-space: nowrap; }
-.logo i { width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: var(--white); font-style: normal; display: grid; place-items: center; font-size: 13px; }
-.nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 20px; }
-.nav ul a { text-decoration: none; font-size: 14px; font-weight: 700; color: var(--slate); white-space: nowrap; }
-.nav ul a:hover { color: var(--ink); }
-@media (max-width: 820px) { .nav ul { display: none; } }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; border: 2px solid var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; background: var(--white); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
-.btn.solid { background: var(--ink); color: var(--white); box-shadow: 3px 3px 0 var(--yellow); }
-.btn.blue { background: var(--blue); color: var(--white); }
-.btn.yellow { background: var(--yellow); color: var(--ink); }
-.btn.small { padding: 8px 16px; font-size: 14px; }
 
 .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: var(--mint); color: var(--ink); border: 2px solid var(--ink); }
 .label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
@@ -110,26 +96,80 @@ img { max-width: 100%; display: block; }
 .get-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
 .get-box .btn.line { background: var(--ink-soft); color: var(--white); border-color: var(--mist); box-shadow: 3px 3px 0 var(--yellow); }
 
-footer { text-align: center; padding: 40px 16px 56px; color: var(--slate); font-size: 14px; }
-footer a { text-decoration: none; font-weight: 700; color: var(--ink); }
-footer a:hover { color: var(--blue); }
 
 @media (max-width: 860px) {
   .hero-grid, .two, .shots, .stats, .get-box { grid-template-columns: 1fr; }
   .get-links { justify-content: flex-start; }
 }
+
+/* ---- shared site shell: identical to the home page and AI helpers page ---- */
+:root { --accent: var(--blue); --sun: var(--yellow); --muted: var(--slate); --card: var(--white); --lilac: var(--mist); }
+@media (min-width: 621px) { .wrap { width: min(1160px, 100% - 64px); } }
+.hellobar { background: var(--ink); color: #fff; font-size: 14px; }
+.hellobar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding-top: 9px; padding-bottom: 9px; text-align: center; animation: hellobounce 3s 1s infinite; }
+.hellobar a { background: var(--sun); color: var(--ink); font-weight: 800; text-decoration: none; white-space: nowrap; border-radius: 999px; padding: 3px 14px; }
+@keyframes hellobounce { 0%, 60%, 100% { transform: translateY(0); } 68% { transform: translateY(-7px); } 76% { transform: translateY(0); } 84% { transform: translateY(-3px); } 92% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .hellobar .wrap { animation: none; } }
+.nav { background: rgba(246,245,251,.94); backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink); position: sticky; top: 0; z-index: 50; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+.logo { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.015em; text-decoration: none; display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+.logo i { font-style: normal; font-weight: 500; font-size: 19px; letter-spacing: .04em; line-height: 1.15; background: none; color: var(--ink); border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; padding: 0; box-shadow: none; }
+.nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.nav ul a { text-decoration: none; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.nav ul a:hover { color: var(--accent); }
+.nav ul a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.nav .btn { white-space: nowrap; }
+@media (max-width: 1060px) { .nav ul { display: none; } }
+@media (max-width: 700px) { .nav .wrap { height: 52px; } }
+@media (max-width: 480px) { .onli { display: none; } }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 11px 22px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; font-family: inherit; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.solid { background: var(--ink); color: #fff; }
+.btn.accent, .btn.blue { background: var(--accent); color: #fff; }
+.btn.sun, .btn.yellow { background: var(--sun); color: var(--ink); }
+.btn.line { background: transparent; color: #fff; border-color: var(--lilac); }
+.btn.small { padding: 7px 16px; font-size: 14px; }
+footer { text-align: center; padding: 28px 16px 40px; font-size: 14px; font-weight: 700; color: var(--ink); }
+footer p { font-weight: 700; }
+footer a { text-decoration: none; color: var(--ink); }
+footer a:hover { color: var(--accent); }
+
+/* ---- one heading system, same as the AI helpers page ---- */
+.kick { display: block; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.h2 { text-align: center; font-size: clamp(28px, 3.8vw, 44px); font-weight: 800; margin: 6px 0 28px; }
+.sec { padding: 64px 0 0; }
+.sec:last-of-type { padding-bottom: 24px; }
+.proof { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.st { background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 20px; box-shadow: 4px 4px 0 var(--ink); }
+.st b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); font-family: var(--font-display); font-weight: 800; margin-bottom: 10px; }
+.note { margin-top: 14px; color: var(--muted); font-size: 15px; }
+.note a { color: var(--accent); font-weight: 700; }
+.linkrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+@media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<aside class="hellobar" aria-label="New release">
+  <div class="wrap">
+    <span><b>New:</b> Claude Switch, a free menu bar button to move between your Claude accounts.</span>
+    <a href="/claude-switch/">See how it works &rarr;</a>
+  </div>
+</aside>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="/"><i>AG</i> Arnab Ghosh</a>
     <ul>
-      <li><a href="/">Portfolio</a></li>
-      <li><a href="/projects.html">Projects</a></li>
-      <li><a href="/build-log.html">Build log</a></li>
+      <li><a href="/#run">My journey</a></li>
+      <li><a href="/#work">Pick your problem</a></li>
+      <li><a href="/projects.html" aria-current="page">Projects</a></li>
+      <li><a href="/ai-helpers.html">AI helpers</a></li>
+      <li><a href="/#praise">What others say</a></li>
+      <li><a href="/#about">Off the clock</a></li>
     </ul>
-    <a class="btn solid small" href="https://github.com/ghosharnab00/spendmap" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn solid small" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="me noopener">Say hi<span class="onli"> on LinkedIn</span></a>
   </div>
 </header>
 
@@ -138,25 +178,19 @@ footer a:hover { color: var(--blue); }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="badge">MIT &middot; iPhone + Mac &middot; Local only</span>
+          <span class="badge">MIT &middot; iPhone + Mac</span>
           <h1>Spend <span>Map</span></h1>
-          <p class="sub">Turn the bank SMS you already get on iPhone into a private Mac spending dashboard. No bank login, no cloud account, and no data leaves your devices.</p>
+          <p class="sub">See where your money goes from the bank texts you already get. No bank login, no cloud account.</p>
           <div class="acts">
-            <a class="btn blue" href="https://ghosharnab00.github.io/spendmap/demo/" target="_blank" rel="noopener">Try live demo</a>
+            <a class="btn blue" href="https://ghosharnab00.github.io/spendmap/demo/" target="_blank" rel="noopener">Try the live demo</a>
             <a class="btn yellow" href="https://github.com/ghosharnab00/spendmap" target="_blank" rel="noopener">View on GitHub</a>
           </div>
+          <p class="proof">32 Indian banks recognised &middot; 2 verified on real messages (DBS, PNB)</p>
         </div>
         <figure class="frame" style="margin:0;">
           <img src="/assets/projects/spendmap-demo.gif" alt="Spend Map demo animation with made-up transactions">
-          <figcaption class="caption">Made-up demo data only. Runs in your browser.</figcaption>
+          <figcaption class="caption">Made-up demo data. Runs in your browser.</figcaption>
         </figure>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>32</b><span>Indian banks recognised</span></div>
-        <div class="stat yellow"><b>2</b><span>verified on real SMS (DBS, PNB)</span></div>
-        <div class="stat white"><b>0</b><span>GitHub stars today</span></div>
-        <div class="stat"><b>MIT</b><span>license, plain Python</span></div>
       </div>
     </div>
   </section>
@@ -170,86 +204,41 @@ footer a:hover { color: var(--blue); }
         </article>
         <article class="card">
           <span class="label">What I did</span>
-          <h3>A Shortcut reads SMS. Your Mac draws the charts.</h3>
-          <p>iOS blocks apps from reading SMS, and Indian banks have no personal API. So a short iPhone Shortcut copies only your bank debit and credit alerts to a plain file in your own iCloud Drive. A small Python server on your Mac turns them into a dashboard.</p>
+          <h3>A Shortcut reads the texts. Your Mac draws the charts.</h3>
+          <p>iPhones do not let apps read SMS, and Indian banks have no personal API. So I used the one thing that works: a Shortcut.</p>
         </article>
+      </div>
+      <div class="steps">
+        <div class="st"><b>1</b><p>An iPhone Shortcut copies only your bank debit and credit alerts.</p></div>
+        <div class="st"><b>2</b><p>They land in a plain file in your own iCloud Drive.</p></div>
+        <div class="st"><b>3</b><p>A small app on your Mac turns them into a dashboard. Nothing is uploaded.</p></div>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <h2 class="h2">How it works</h2>
-      <div class="flow">iPhone Messages  -&gt;  iPhone Shortcut  -&gt;  iCloud Drive (bank-sms.txt)  -&gt;  Mac server.py  -&gt;  Dashboard</div>
-      <div class="two" style="margin-top:20px;">
-        <article class="card">
-          <span class="label">Local first</span>
-          <h3>Zero third-party servers</h3>
-          <p>Listens on 127.0.0.1 only. Data sits in a single plain JSON file with hourly, daily, and monthly backups plus an extra copy in iCloud Drive. Optional Claude mode in the Ask tab is off by default and needs your own key.</p>
-        </article>
-        <article class="card">
-          <span class="label">Update for 1 Jan 2027</span>
-          <h3>Optional email backup</h3>
-          <p>From 1 January 2027, banks no longer have to send an SMS for payments of Rs 500 or less. Many are expected to keep sending email alerts where an email is on file, but check with your bank. Spend Map stays SMS-first and adds an optional email parser so missing small payments can still be captured once.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <h2 class="h2">What went wrong along the way</h2>
+      <span class="kick">Get it</span>
+      <h2 class="h2">Try it with your bank</h2>
       <div class="card">
-        <ul class="list">
-          <li><strong>The Body filter did not filter.</strong> <span>Find Messages with "Body contains" let OTPs and promo texts through. Filtering inside the loop with Match Text and an If fixed it.</span></li>
-          <li><strong>Empty Sender headers.</strong> <span>Some runs returned no sender name, so the parser also detects banks from message wording.</span></li>
-          <li><strong>macOS blamed Python.</strong> <span>Full Disk Access was granted to the launcher app, but macOS checked Python instead. Switching to the iCloud file route solved it cleanly.</span></li>
-          <li><strong>Long scans timed out.</strong> <span>Six months took about 190 seconds; scanning 14 days takes about 45 seconds.</span></li>
-          <li><strong>iOS privacy prompts.</strong> <span>Automations wait for a tap until you set the first-run prompt to Always Allow.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <h2 class="h2">Screenshots (made-up data)</h2>
-      <div class="shots">
-        <figure class="frame" style="margin:0;">
-          <img src="/assets/projects/spendmap-transactions.png" alt="Spend Map transactions view with made-up data">
-          <figcaption class="caption">Search, filters, and one-click merchant rules.</figcaption>
-        </figure>
-        <figure class="frame" style="margin:0;">
-          <img src="/assets/projects/spendmap-ask.png" alt="Spend Map offline Ask view with made-up data">
-          <figcaption class="caption">Offline Ask box answers spending questions locally.</figcaption>
-        </figure>
-      </div>
-      <div class="card" style="margin-top:20px;">
         <span class="label">Install on macOS</span>
         <div class="cmd-box">
           <code id="install-cmd">brew tap ghosharnab00/spendmap && brew install spendmap</code>
           <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('install-cmd').textContent);this.textContent='Copied'">Copy</button>
         </div>
+        <p class="note">Only DBS and PNB are verified on real messages. On another bank? Open a bank request with one redacted sample message and I will add it.</p>
+        <p class="note">From 1 January 2027 banks no longer have to text you for payments of Rs 500 or less. An <a href="https://github.com/ghosharnab00/spendmap/blob/main/docs/email-backup.md" target="_blank" rel="noopener">optional email backup</a> covers that.</p>
       </div>
-
-      <div class="get-box">
-        <div>
-          <span class="badge" style="background:var(--yellow);">Get it</span>
-          <h2 style="margin-top:10px;">Try it with your bank</h2>
-          <p>Only DBS and PNB are verified on real messages. If you use another bank, open a bank request with one redacted sample message.</p>
-        </div>
-        <div class="get-links">
-          <a class="btn yellow" href="https://github.com/ghosharnab00/spendmap" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn line" href="https://ghosharnab00.github.io/spendmap/demo/" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn line" href="https://github.com/ghosharnab00/spendmap/blob/main/docs/iphone-shortcut.md" target="_blank" rel="noopener">Shortcut guide</a>
-        </div>
+      <div class="linkrow">
+        <a class="btn yellow" href="https://github.com/ghosharnab00/spendmap/blob/main/docs/iphone-shortcut.md" target="_blank" rel="noopener">Shortcut guide</a>
+        <a class="btn" href="/build-log.html">What went wrong building it</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <p><a href="/projects.html">&larr; All projects</a> &middot; Built by <a href="/">Arnab Ghosh</a> &middot; Product Hunt launch planned after early user feedback</p>
+  <p><a href="/projects.html">&larr; All projects</a> &middot; Built by <a href="/">Arnab Ghosh</a></p>
 </footer>
 </body>
 </html>
