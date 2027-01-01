@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Switch: Mac Menu Bar Account Switcher | Arnab Ghosh</title>
+<meta name="description" content="A tiny macOS menu bar button for moving the Claude desktop app between accounts, with Code tab chats synced by cc-same (MIT).">
+<link rel="canonical" href="https://arnabghosh.work/claude-switch/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Arnab Ghosh">
+<meta property="og:site_name" content="Arnab Ghosh">
+<meta property="og:url" content="https://arnabghosh.work/claude-switch/">
+<meta property="og:title" content="Claude Switch: macOS menu bar account switcher">
+<meta property="og:description" content="Click the icon, pick an account. Built on cc-same by Songkeys (MIT).">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arnabghosh.work/assets/projects/claude-switch-menu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Switch: macOS menu bar account switcher">
+<meta name="twitter:image" content="https://arnabghosh.work/assets/projects/claude-switch-menu.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://arnabghosh.work/claude-switch/#page","url":"https://arnabghosh.work/claude-switch/","name":"Claude Switch | Arnab Ghosh","description":"A tiny macOS menu bar button to move the Claude desktop app between accounts, powered by cc-same.","isPartOf":{"@id":"https://arnabghosh.work/#website"},"author":{"@id":"https://arnabghosh.work/#arnab-ghosh"},"inLanguage":"en","dateModified":"2027-01-01"},
+{"@type":"SoftwareSourceCode","name":"Claude Switch","programmingLanguage":"Swift","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/ghosharnab00/claude-switch","author":{"@id":"https://arnabghosh.work/#arnab-ghosh"}}]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='8'%20fill='%2314122b'/%3E%3Cg%20fill='none'%20stroke='%23fff'%20stroke-width='3.6'%3E%3Cpath%20d='M10%2045%20L20%2019%20L30%2045%20M14%2037%20H26'/%3E%3Cpath%20d='M53.5%2024%20C51%2020.5%2048.5%2019.2%2045.5%2019.2%20C39%2019.2%2035.5%2025%2035.5%2032%20C35.5%2039%2039%2044.8%2045.5%2044.8%20C49.5%2044.8%2052.5%2043.5%2054%2041.5%20V33.5%20H45.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #14122B;
+  --ink-soft: #2D2A55;
+  --slate: #5D5B78;
+  --mist: #C9C6E6;
+  --paper: #F6F5FB;
+  --white: #FFFFFF;
+  --yellow: #FFC93C;
+  --mint: #8FE3BF;
+  --blue: #3D4AFE;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+
+.nav { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 18px; white-space: nowrap; }
+.logo i { width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: var(--white); font-style: normal; display: grid; place-items: center; font-size: 13px; }
+.nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 20px; }
+.nav ul a { text-decoration: none; font-size: 14px; font-weight: 700; color: var(--slate); white-space: nowrap; }
+.nav ul a:hover { color: var(--ink); }
+@media (max-width: 820px) { .nav ul { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; border: 2px solid var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; background: var(--white); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn.solid { background: var(--ink); color: var(--white); box-shadow: 3px 3px 0 var(--yellow); }
+.btn.blue { background: var(--blue); color: var(--white); }
+.btn.yellow { background: var(--yellow); color: var(--ink); }
+.btn.small { padding: 8px 16px; font-size: 14px; }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: var(--mint); color: var(--ink); border: 2px solid var(--ink); }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+
+.hero { padding: 52px 0 28px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; margin-top: 14px; }
+.hero h1 span { background: var(--yellow); padding: 0 10px; border-radius: 12px; display: inline-block; }
+.hero p.sub { margin-top: 16px; color: var(--slate); font-size: 17px; max-width: 520px; }
+.hero p.credit { margin-top: 12px; font-size: 14px; color: var(--ink); }
+.hero p.credit a { color: var(--blue); font-weight: 700; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.frame { background: var(--ink-soft); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 24px; text-align: center; }
+.frame img { width: auto; max-height: 280px; margin: 0 auto; border-radius: 12px; border: 2px solid var(--ink); }
+.caption { font-size: 13px; color: var(--mist); margin-top: 12px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.stat { background: var(--mint); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); padding: 18px; }
+.stat.yellow { background: var(--yellow); }
+.stat.white { background: var(--white); }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; }
+.stat span { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+.sec { padding: 52px 0 0; }
+.h2 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; margin-bottom: 18px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { background: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 24px; }
+.card h3 { font-size: 22px; font-weight: 800; margin: 8px 0 10px; }
+.card p { color: var(--slate); font-size: 15.5px; }
+.quote { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.25; margin-top: 10px; color: var(--ink); }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1.5px solid var(--mist); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate); }
+tr:last-child td { border-bottom: none; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--mint); }
+.tag.no { background: var(--paper); color: var(--slate); }
+
+.list { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+.list span { color: var(--slate); }
+.cmd-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: var(--white); border-radius: 12px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-x: auto; margin-top: 12px; }
+.cmd-box button { flex-shrink: 0; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+.get-box { margin-top: 52px; background: var(--ink); color: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--yellow); padding: 30px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+.get-box h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; }
+.get-box p { color: var(--mist); margin-top: 8px; }
+.get-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+.get-box .btn.line { background: var(--ink-soft); color: var(--white); border-color: var(--mist); box-shadow: 3px 3px 0 var(--yellow); }
+
+footer { text-align: center; padding: 40px 16px 56px; color: var(--slate); font-size: 14px; }
+footer a { text-decoration: none; font-weight: 700; color: var(--ink); }
+footer a:hover { color: var(--blue); }
+
+@media (max-width: 860px) {
+  .hero-grid, .two, .stats, .get-box { grid-template-columns: 1fr; }
+  .get-links { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><i>AG</i> Arnab Ghosh</a>
+    <ul>
+      <li><a href="/">Portfolio</a></li>
+      <li><a href="/projects.html">Projects</a></li>
+      <li><a href="/build-log.html">Build log</a></li>
+    </ul>
+    <a class="btn solid small" href="https://github.com/ghosharnab00/claude-switch" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">MIT &middot; macOS menu bar app</span>
+          <h1>Claude <span>Switch</span></h1>
+          <p class="sub">A tiny menu bar button for moving the Claude desktop app between your accounts, keeping your Code tab chats in sync.</p>
+          <p class="credit">Switching and syncing are powered by <a href="https://github.com/songkeys/cc-same" target="_blank" rel="noopener">cc-same</a> (MIT) by Songkeys. Claude Switch only adds the menu bar button and one-step installer.</p>
+          <div class="acts">
+            <a class="btn blue" href="https://github.com/ghosharnab00/claude-switch" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn yellow" href="https://github.com/songkeys/cc-same" target="_blank" rel="noopener">See cc-same</a>
+          </div>
+        </div>
+        <figure class="frame" style="margin:0;">
+          <img src="/assets/projects/claude-switch-menu.png" alt="Claude Switch macOS menu bar listing two example accounts">
+          <figcaption class="caption">The email addresses shown are examples.</figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>1 click</b><span>to switch accounts</span></div>
+        <div class="stat yellow"><b>3</b><span>short source files to read</span></div>
+        <div class="stat white"><b>0</b><span>GitHub stars today</span></div>
+        <div class="stat"><b>MIT</b><span>license, unofficial tool</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="two">
+        <article class="card">
+          <span class="label">Your problem</span>
+          <p class="quote">"I have two Claude accounts and I hate logging out every time I switch."</p>
+        </article>
+        <article class="card">
+          <span class="label">What I did</span>
+          <h3>A button in your menu bar</h3>
+          <p>Click the person icon, pick an account, and Claude closes and reopens on it. cc-same keeps each sign-in and syncs your Code tab session lists. If you want usage dashboards and extra controls, use cc-same's own desktop app directly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2">What carries over</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Item</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Code tab chats, archive state, scheduled tasks</td><td><span class="tag">Synced</span></td></tr>
+            <tr><td>CLAUDE.md, settings, skills, transcripts on your Mac</td><td><span class="tag">Already shared</span></td></tr>
+            <tr><td>claude.ai chats, projects, and memory</td><td><span class="tag no">Not synced</span></td></tr>
+            <tr><td>Cowork tasks and cloud sessions</td><td><span class="tag no">Not synced</span></td></tr>
+            <tr><td>Connectors, pins, and sidebar groups</td><td><span class="tag no">Not synced</span></td></tr>
+            <tr><td>Plan limits and credits</td><td><span class="tag no">Stay with each account</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2">Limits and setup notes</h2>
+      <div class="card">
+        <ul class="list">
+          <li><strong>Needs developer tools.</strong> <span>Install Apple's Command Line Tools (<code>xcode-select --install</code>) before running the installer.</span></li>
+          <li><strong>Work and personal accounts.</strong> <span>Code chats show up in every synced account. Check your employer's rules, or exclude an account with <code>cc-same config --exclude &lt;account-id&gt;</code>.</span></li>
+          <li><strong>Do not click Log out inside Claude.</strong> <span>Logging out ends that saved sign-in and you would have to add the account again.</span></li>
+          <li><strong>Unofficial project.</strong> <span>Not made or endorsed by Anthropic. Follow Anthropic's terms for your accounts.</span></li>
+          <li><strong>Intel Macs.</strong> <span>Tested on Apple silicon (macOS 27). Builds for Intel (macOS 13+) but not yet tested there.</span></li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <span class="label">Install from source (macOS)</span>
+        <div class="cmd-box">
+          <code id="cs-cmd">git clone https://github.com/ghosharnab00/claude-switch.git && cd claude-switch && ./install.sh</code>
+          <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cs-cmd').textContent);this.textContent='Copied'">Copy</button>
+        </div>
+      </div>
+
+      <div class="get-box">
+        <div>
+          <span class="badge" style="background:var(--yellow);">Get it</span>
+          <h2 style="margin-top:10px;">Tiny wrapper, readable code</h2>
+          <p>Downloads pinned cc-same 0.1.16 (checked against SHA-256) if you do not already have it, then builds Claude Switch.app locally.</p>
+        </div>
+        <div class="get-links">
+          <a class="btn yellow" href="https://github.com/ghosharnab00/claude-switch" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn line" href="https://github.com/songkeys/cc-same" target="_blank" rel="noopener">cc-same upstream</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="/projects.html">&larr; All projects</a> &middot; Built by <a href="/">Arnab Ghosh</a> &middot; Not affiliated with Anthropic</p>
+</footer>
+</body>
+</html>

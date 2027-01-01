@@ -5,6 +5,10 @@
 ## Profile
 - [Portfolio](https://arnabghosh.work/): projects, results and the work behind them, with how each number was counted
 - [LinkedIn](https://www.linkedin.com/in/iamarnabghosh/): career history and recommendations
+- [Projects](https://arnabghosh.work/projects.html): free, open-source tools and AI helpers built for real problems
+- [Spend Map](https://arnabghosh.work/spend-map/): private spending dashboard for Indian bank SMS (iPhone Shortcut + local Mac server, MIT, no bank login) - [source on GitHub](https://github.com/ghosharnab00/spendmap)
+- [Claude Switch](https://arnabghosh.work/claude-switch/): tiny macOS menu bar button to move the Claude desktop app between accounts, powered by cc-same (MIT) - [source on GitHub](https://github.com/ghosharnab00/claude-switch)
+- [Build log](https://arnabghosh.work/build-log.html): short notes on building and launching side projects
 - [AI helpers](https://arnabghosh.work/ai-helpers.html): a free Claude plugin with four helpers for a small company's first marketing jobs
 - [Gmail Read Tracker](https://arnabghosh.work/gmail-tracker/): free, open-source, self-hosted Gmail read-receipt and link-click tracker (Chrome MV3 + Cloudflare Worker, zero Gmail OAuth) — [source on GitHub](https://github.com/ghosharnab00/personal-gmail-tracker)
 - [Claimcheck](https://arnabghosh.work/claimcheck/): open-source Python engine that keeps sales battlecards and comparison pages true (two-source evidence gate, win/loss mining, stale-line audit) — [source on GitHub](https://github.com/ghosharnab00/claimcheck)

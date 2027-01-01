@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Arnab Ghosh</title>
+<meta name="description" content="Free, open-source tools and AI helpers I built to fix everyday problems across personal finance, marketing, and developer workflows.">
+<link rel="canonical" href="https://arnabghosh.work/projects.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Arnab Ghosh">
+<meta property="og:site_name" content="Arnab Ghosh">
+<meta property="og:url" content="https://arnabghosh.work/projects.html">
+<meta property="og:title" content="Projects | Arnab Ghosh">
+<meta property="og:description" content="Free, open-source tools and AI helpers I built to fix everyday problems.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arnabghosh.work/assets/projects/spendmap-dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects | Arnab Ghosh">
+<meta name="twitter:description" content="Free, open-source tools and AI helpers I built to fix everyday problems.">
+<meta name="twitter:image" content="https://arnabghosh.work/assets/projects/spendmap-dashboard.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"CollectionPage","@id":"https://arnabghosh.work/projects.html#page","url":"https://arnabghosh.work/projects.html","name":"Projects | Arnab Ghosh","description":"Free, open-source tools and AI helpers built by Arnab Ghosh.","isPartOf":{"@id":"https://arnabghosh.work/#website"},"author":{"@id":"https://arnabghosh.work/#arnab-ghosh"},"inLanguage":"en","dateModified":"2027-01-01"},
+{"@type":"Person","@id":"https://arnabghosh.work/#arnab-ghosh","name":"Arnab Ghosh","url":"https://arnabghosh.work/"}]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='8'%20fill='%2314122b'/%3E%3Cg%20fill='none'%20stroke='%23fff'%20stroke-width='3.6'%3E%3Cpath%20d='M10%2045%20L20%2019%20L30%2045%20M14%2037%20H26'/%3E%3Cpath%20d='M53.5%2024%20C51%2020.5%2048.5%2019.2%2045.5%2019.2%20C39%2019.2%2035.5%2025%2035.5%2032%20C35.5%2039%2039%2044.8%2045.5%2044.8%20C49.5%2044.8%2052.5%2043.5%2054%2041.5%20V33.5%20H45.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #14122B;
+  --ink-soft: #2D2A55;
+  --slate: #5D5B78;
+  --mist: #C9C6E6;
+  --paper: #F6F5FB;
+  --white: #FFFFFF;
+  --yellow: #FFC93C;
+  --mint: #8FE3BF;
+  --blue: #3D4AFE;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+
+.nav { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 18px; white-space: nowrap; }
+.logo i { width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: var(--white); font-style: normal; display: grid; place-items: center; font-size: 13px; }
+.nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 20px; }
+.nav ul a { text-decoration: none; font-size: 14px; font-weight: 700; color: var(--slate); white-space: nowrap; }
+.nav ul a:hover, .nav ul a.active { color: var(--ink); }
+@media (max-width: 820px) { .nav ul { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 2px solid var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; background: var(--white); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn.solid { background: var(--ink); color: var(--white); box-shadow: 3px 3px 0 var(--yellow); }
+.btn.blue { background: var(--blue); color: var(--white); }
+.btn.yellow { background: var(--yellow); color: var(--ink); }
+.btn.small { padding: 8px 16px; }
+
+.hero { background: var(--ink); color: var(--white); padding: 56px 0 48px; border-bottom: 2px solid var(--ink); }
+.label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; margin-top: 16px; max-width: 16ch; }
+.hero h1 span { color: var(--yellow); }
+.hero p.sub { margin-top: 16px; color: var(--mist); font-size: 17px; max-width: 58ch; }
+.hero .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero .btn.line { background: var(--ink-soft); color: var(--white); border-color: var(--mist); box-shadow: 3px 3px 0 var(--yellow); }
+
+.sec { padding: 48px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card { background: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column; }
+.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 0.95fr; }
+.media { background: var(--paper); border-bottom: 2px solid var(--ink); overflow: hidden; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+.card.featured .media { border-bottom: none; border-right: 2px solid var(--ink); aspect-ratio: auto; min-height: 280px; }
+.media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.media.menu-shot { background: var(--ink-soft); padding: 20px; }
+.media.menu-shot img { width: auto; height: auto; max-height: 250px; object-fit: contain; border-radius: 12px; border: 2px solid var(--ink); }
+.media.tiles { background: var(--paper); padding: 24px; gap: 14px; flex-wrap: wrap; }
+.tile { width: 58px; height: 58px; border-radius: 16px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.tile.y { background: var(--yellow); }
+.tile.m { background: var(--mint); }
+.tile.b { background: var(--blue); color: var(--white); }
+.tile.i { background: var(--ink); color: var(--white); }
+
+.body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pill { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--mint); color: var(--ink); }
+.pill.yellow { background: var(--yellow); }
+.pill.blue { background: var(--blue); color: var(--white); }
+.card h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; }
+.quote { font-family: var(--font-display); font-weight: 800; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.did { font-size: 15px; color: var(--slate); }
+.num-strip { margin-top: auto; display: inline-flex; align-items: baseline; gap: 8px; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 8px 12px; align-self: flex-start; }
+.num-strip b { font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.num-strip span { font-size: 13px; color: var(--slate); font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+
+.log-banner { margin-top: 48px; background: var(--ink); color: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--yellow); padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.log-banner h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; }
+.log-banner p { color: var(--mist); margin-top: 6px; max-width: 52ch; }
+
+footer { text-align: center; padding: 40px 16px 56px; color: var(--slate); font-size: 14px; }
+footer a { text-decoration: none; font-weight: 700; color: var(--ink); }
+footer a:hover { color: var(--blue); }
+
+@media (max-width: 860px) {
+  .grid, .card.featured { grid-template-columns: 1fr; }
+  .card.featured .media { border-right: none; border-bottom: 2px solid var(--ink); min-height: 210px; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><i>AG</i> Arnab Ghosh</a>
+    <ul>
+      <li><a href="/">Portfolio</a></li>
+      <li><a class="active" href="projects.html">Projects</a></li>
+      <li><a href="build-log.html">Build log</a></li>
+      <li><a href="ai-helpers.html">AI helpers</a></li>
+    </ul>
+    <a class="btn solid small" href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="me noopener">Say hi</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">Free and open source</span>
+      <h1>Small tools built for <span>real annoyances</span>.</h1>
+      <p class="sub">Every project here started with a problem I hit myself. No accounts to create, no bank logins to hand over, and short source you can read in ten minutes.</p>
+      <div class="acts">
+        <a class="btn yellow" href="spend-map/">See Spend Map</a>
+        <a class="btn line" href="build-log.html">Read the build log</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid">
+        <article class="card featured">
+          <div class="media">
+            <img src="assets/projects/spendmap-dashboard.png" alt="Spend Map dashboard showing made-up Indian bank account balances and monthly spending">
+          </div>
+          <div class="body">
+            <div class="meta-row">
+              <span class="pill yellow">MIT &middot; iPhone + Mac</span>
+              <span class="label">Personal finance</span>
+            </div>
+            <h2>Spend Map</h2>
+            <p class="label">Your problem</p>
+            <p class="quote">"I want to see where my money goes without giving an app my bank login."</p>
+            <p class="label">What I did</p>
+            <p class="did">An iPhone Shortcut copies only your bank debit and credit alerts to your own iCloud Drive. A small Mac app parses them into balances, monthly charts, and an offline Ask box. Optional email backup covers small payments when banks skip SMS.</p>
+            <div class="num-strip"><b>32 banks</b><span>recognised in templates (2 verified on real SMS)</span></div>
+            <div class="links">
+              <a class="btn blue" href="spend-map/">Read the page</a>
+              <a class="btn" href="https://ghosharnab00.github.io/spendmap/demo/" target="_blank" rel="noopener">Live demo</a>
+              <a class="btn" href="https://github.com/ghosharnab00/spendmap" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media menu-shot">
+            <img src="assets/projects/claude-switch-menu.png" alt="Claude Switch macOS menu bar listing two example accounts">
+          </div>
+          <div class="body">
+            <div class="meta-row">
+              <span class="pill">MIT &middot; macOS</span>
+              <span class="label">Menu bar app</span>
+            </div>
+            <h2>Claude Switch</h2>
+            <p class="label">Your problem</p>
+            <p class="quote">"I have two Claude accounts and I hate logging out every time I switch."</p>
+            <p class="label">What I did</p>
+            <p class="did">A small menu bar button that closes and reopens the Claude desktop app on the account you pick, with Code tab chats synced by cc-same (MIT, by Songkeys).</p>
+            <div class="num-strip"><b>1 click</b><span>to switch accounts, 3 core source files</span></div>
+            <div class="links">
+              <a class="btn blue" href="claude-switch/">Read the page</a>
+              <a class="btn" href="https://github.com/ghosharnab00/claude-switch" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media">
+            <img src="claimcheck/img/comparison.jpg" alt="Sample Claimcheck comparison page">
+          </div>
+          <div class="body">
+            <div class="meta-row">
+              <span class="pill">MIT &middot; Python + Claude skill</span>
+              <span class="label">Sales enablement</span>
+            </div>
+            <h2>Claimcheck</h2>
+            <p class="label">Your problem</p>
+            <p class="quote">"Our reps stopped trusting our battlecards because lines went stale."</p>
+            <p class="label">What I did</p>
+            <p class="did">A Python engine that checks every competitor claim against two public sources, flags stale lines weekly, and writes battlecards and comparison pages.</p>
+            <div class="num-strip"><b>2 sources</b><span>required before any claim ships</span></div>
+            <div class="links">
+              <a class="btn blue" href="claimcheck/">Read the page</a>
+              <a class="btn" href="https://github.com/ghosharnab00/claimcheck" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media tiles">
+            <span class="tile y" aria-hidden="true">&#10003;&#10003;</span>
+            <span class="tile m" aria-hidden="true">&#128279;</span>
+            <span class="tile b" aria-hidden="true">0</span>
+            <span class="tile i" aria-hidden="true">MV3</span>
+          </div>
+          <div class="body">
+            <div class="meta-row">
+              <span class="pill">Open source &middot; Chrome</span>
+              <span class="label">Email tool</span>
+            </div>
+            <h2>Gmail Read Tracker</h2>
+            <p class="label">Your problem</p>
+            <p class="quote">"I want read receipts in Gmail without paying monthly or giving OAuth inbox access."</p>
+            <p class="label">What I did</p>
+            <p class="did">A self-hosted Chrome MV3 extension and Cloudflare Worker with double ticks, link clicks, Active tags, and daily reports. Zero Gmail OAuth scopes.</p>
+            <div class="num-strip"><b>0 scopes</b><span>of Gmail OAuth requested</span></div>
+            <div class="links">
+              <a class="btn blue" href="gmail-tracker/">Read the page</a>
+              <a class="btn" href="https://github.com/ghosharnab00/personal-gmail-tracker" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media tiles">
+            <span class="tile b" aria-hidden="true">HP</span>
+            <span class="tile m" aria-hidden="true">CS</span>
+            <span class="tile y" aria-hidden="true">CL</span>
+            <span class="tile i" aria-hidden="true">FP</span>
+          </div>
+          <div class="body">
+            <div class="meta-row">
+              <span class="pill yellow">Free &middot; Claude plugin</span>
+              <span class="label">Marketing kit</span>
+            </div>
+            <h2>AI Helpers</h2>
+            <p class="label">Your problem</p>
+            <p class="quote">"We are a small marketing team and every homepage check or case study eats a whole week."</p>
+            <p class="label">What I did</p>
+            <p class="did">Four reusable Claude helpers for a startup's first marketing jobs: homepage check, case study draft, clips and posts, and a founder post calendar.</p>
+            <div class="num-strip"><b>4 helpers</b><span>packaged in one free plugin</span></div>
+            <div class="links">
+              <a class="btn blue" href="ai-helpers.html">Meet the helpers</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="log-banner">
+        <div>
+          <span class="badge">Build log</span>
+          <h2 style="margin-top:10px;">What broke, what worked, and real numbers.</h2>
+          <p>Short notes written while building and launching these tools. No inflated launch metrics.</p>
+        </div>
+        <a class="btn yellow" href="build-log.html">Open build log</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="/">Arnab Ghosh</a> &middot; <a href="https://github.com/ghosharnab00" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://www.linkedin.com/in/iamarnabghosh/" target="_blank" rel="me noopener">LinkedIn</a></p>
+</footer>
+</body>
+</html>
